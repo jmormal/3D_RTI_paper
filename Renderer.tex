@@ -1,29 +1,57 @@
-\documentclass{article}
+% Applied Mathematical Modelling (Elsevier): the elsarticle submission
+% template, preprint 12pt.  biblatex stays (nonatbib), so every \autocite
+% keeps working.
+\documentclass[preprint,12pt,nonatbib]{elsarticle}
 
 \usepackage[style=authoryear, backend=biber]{biblatex}
 \addbibresource{references.bib}
 \addbibresource{method.bib}
-\usepackage[a4paper, total={6 in, 9 in}]{geometry}
 \input{necessarypackages}
 
 % Text still awaiting a decision or a result (purple); listed in
 % CHANGES-final3d.md, "Pending (purple)".
 \providecommand{\Pending}[1]{\textcolor{purple}{#1}}
+% Corrections from the literature audit (blue); see lit_new/REVIEW-litreview.md.
+\providecommand{\Revised}[1]{\textcolor{blue}{#1}}
 \usetikzlibrary{decorations.pathreplacing}
 % Some long reference titles leave no good break at this width.
 \AtBeginBibliography{\emergencystretch=2em}
 
+\newenvironment{ChapterAppendix}{\appendix}{}
+
+% sec_abstract.tex ends with \keywords{...}; keep them for the keyword box.
+\renewcommand{\keywords}[1]{\gdef\RTIkeywords{#1}}
+
+% main.tex inputs sec_abstract.tex at the top of the body (the thesis needs
+% that); here the abstract goes in the front matter, so skip it in main.tex.
+\let\RTIinput\input
+\def\RTIabstractname{sec_abstract}
+\def\RTIskipabstract#1{\def\RTIthisfile{#1}%
+  \ifx\RTIthisfile\RTIabstractname\else\RTIinput{#1}\fi}
+
+\journal{Applied Mathematical Modelling}
+
+\begin{document}
+
+\begin{frontmatter}
 \title{An optimisation approach for supply chain procurement transport
 operational planning with 3D full-truckload constraints and returnable
 transport items}
-\date{}
 
-\newenvironment{ChapterAppendix}{\appendix}{}
+\author{\Pending{Author names and affiliations}}
 
-\begin{document}
-\maketitle
+\begin{abstract}
+\input{sec_abstract}
+\end{abstract}
 
-\input{main}
+\begin{keyword}
+\RTIkeywords
+\end{keyword}
+\end{frontmatter}
+
+\let\input\RTIskipabstract
+\RTIinput{main}
+\let\input\RTIinput
 
 \printbibliography
 

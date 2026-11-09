@@ -11,7 +11,9 @@ and then, inside $X=X^{\star}$, on the fleet vector. Bounding a single
 $\lambda^{g}_{\omega t}$ instead would exclude a column from the
 subproblem \autocite{Vanderbeck2000OnIntegerProgramming}, and with
 many columns differing in a single RTI the relaxation would only shift
-the same fractional weight one column over. Master, pricing problem,
+the same fractional weight one column over. \Revised{Branching on sums
+of master variables rather than on single columns is the rule for
+identical subproblems \autocite{Clautiaux2025LastFiftyYearsILP}.} Master, pricing problem,
 construction and tree together form BP-3D-SCPTOP
 (Algorithm~\ref{alg:bp3d}).
 
@@ -81,7 +83,11 @@ The primal heuristic decides how much moves and how many trucks carry
 it before it builds any truck. Pricing returns extreme loads, so
 the mixed loads a plan needs must come from elsewhere: the construction
 fixes integer deliveries and fleet over \emph{continuous} column
-weights, then cuts each period's deliveries into legal trucks. It runs
+weights, then cuts each period's deliveries into legal trucks.
+\Revised{Diving, the usual primal heuristic in branch and price
+\autocite{Clautiaux2025LastFiftyYearsILP}, fixes columns of the pool,
+which holds only the extreme loads pricing returns; the construction
+builds the mixed loads instead.} It runs
 inside the region $\mathcal{R}$ of its node, on a fresh copy of the RMP,
 in the four steps of Algorithm~\ref{alg:construct}. Step~1, the LP
 over the pool, gives the duals and the fractional point. Step~2, an

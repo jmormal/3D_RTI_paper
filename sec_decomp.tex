@@ -13,6 +13,12 @@ rather than indexed. The Dantzig--Wolfe reformulation below
 \autocite{DantzigWolfe1960,Barnhart1998BranchAndPrice,Desaulniers2005ColumnGeneration}
 does both without restricting anything (Figure~\ref{fig:blocks};
 Table~\ref{tab:rowmap} in Appendix~\ref{appendix:rowmap} maps the rows).
+\Revised{A pricing problem solved by a general-purpose MILP solver is
+seldom competitive, even against a compact formulation
+\autocite{Clautiaux2025LastFiftyYearsILP}; here each pricing problem
+holds a single truck, whereas the compact model holds every truck of
+every period and returns no feasible plan beyond five periods
+(Section~\ref{sec:res-compact}).}
 
 \input{Tikz_blocks}
 

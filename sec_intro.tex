@@ -24,19 +24,24 @@ This model uniquely combines procurement transportation with 3D full-truck loadi
 Hereafter, we refer to this model as the \ac{RTISC}, and to its volumetric relaxation, in which truck capacity is a volume limit, as the \ac{VRTISC}.
 Additionally, a \ac{BP} procedure is developed to solve both, and it is compared against the \ac{CF} solved directly by Gurobi, a commercial solver.
 
-In this paper, we present four main contributions:
-(i) We formulate a novel \ac{MILP} model, the \ac{RTISC}, integrating procurement transport, \ac{RTI} management and inventory decisions with stack-based full-truck loading constraints.
-(ii) We use \ac{DW} decomposition to reformulate the problem over 3D loading configurations per time period. We define a \ac{BP} schema with column generation over that mixed integer pricing problem and a relax-and-fix construction as primal heuristic, giving the \ac{RTISCBP}.
+In this paper, we present four main contributions: (i) We formulate a novel \ac{MILP} model, the \ac{RTISC}, integrating procurement transport, \ac{RTI} management and inventory decisions with stack-based full-truck loading constraints.
+(ii) We use \ac{DW} decomposition to reformulate the problem over 3D loading configurations per time period and direction.
+We define a \ac{BP} schema with column generation over that mixed integer pricing problem and a relax-and-fix construction as primal heuristic, giving the \ac{RTISCBP}.
 (iii) We validate the accuracy of the \ac{BP} procedure against the \ac{CF} on both the 3D loading problem and its volumetric relaxation.
 On the \ac{VRTISC}, where the \ac{VRTISCCF} reaches a proved optimum, the \ac{VRTISCBP} matches it to within $0.0001\%$ (Section~\ref{sec:res-vol}).
-{\color{red} Comentar difencias entre BP y CF para el 3d}.
+	{\color{red}
+		Comentar difencias entre BP y CF para el 3d}.
 (iv) We show that the \ac{VRTISC}, the volumetric representation of truck capacity used in the procurement transport literature, yields plans that are cheaper on paper but cannot be loaded in practice, nor repaired by re-packing their own quantities.
-{\color{red} Añadir algo vs company procedures}.
+	{\color{red}
+		Añadir algo vs company procedures}.
 
 Readers are referred to the typology by \autocite{Wascher2007AnProblems} for a global view of container loading problems, where the different dimensions of the loading problem are described.
 Furthermore, \autocite{Silva2019ExactProblems} summarise the exact methods used in the literature to solve container loading problems, and \autocite{Zhao2016INTERNATIONALAlgorithms} explore other solution approaches in the literature.
 Readers are also referred to the literature reviews of \autocite{Mosca2019IntegratedReview} and \autocite{Diaz-Madronero2015ADecisions}, which focus more on integrating inventory decisions and transport.
-Here, we jointly address container loading, procurement transport and inventory decisions.
+Finally, for \ac{RTI}s in \ac{SC} we refer readers to the reviews of \autocite{Mahmoudi2020ReusablePackagingReview} and \autocite{glockDecisionSupportModels2017}.
+Here, we jointly address procurement transport, container loading and  \ac{RTI} management.
+
+
 
 The paper is organised as follows.
 Section~\ref{sec:lit} provides a literature review related to the problem under study.

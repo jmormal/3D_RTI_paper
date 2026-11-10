@@ -1,11 +1,17 @@
-% Applied Mathematical Modelling (Elsevier): the elsarticle submission
-% template, preprint 12pt.  biblatex stays (nonatbib), so every \autocite
+% Applied Mathematical Modelling (Elsevier): the CAS template, single column
+% (cas-sc; els-cas-templates/ holds the bundle, and TeX Live ships the same
+% version).  biblatex stays (CAS does not load natbib), so every \autocite
 % keeps working.
-\documentclass[preprint,12pt,nonatbib]{elsarticle}
+\documentclass[a4paper,fleqn]{cas-sc}
 
 \usepackage[style=authoryear, backend=biber]{biblatex}
 \addbibresource{references.bib}
-\addbibresource{method.bib}
+
+% necessarypackages.tex provides \keywords{...} for the thesis; CAS defines a
+% keywords environment under the same name.  Keep the environment, then let
+% sec_abstract.tex's \keywords{...} store the list.
+\let\CASkeywords\keywords
+\let\CASendkeywords\endkeywords
 \input{necessarypackages}
 
 % Text still awaiting a decision or a result (purple); listed in
@@ -19,8 +25,48 @@
 
 \newenvironment{ChapterAppendix}{\appendix}{}
 
-% sec_abstract.tex ends with \keywords{...}; keep them for the keyword box.
-\renewcommand{\keywords}[1]{\gdef\RTIkeywords{#1}}
+% Two bugs in cas-common.sty (v2.4): a placement such as [htb] reaches the
+% figure environment as a pointer to the key name, empty by the time the float
+% is placed ("No positions in optional float specifier"), and the table
+% environment stores its placement in the figure's variable.
+\ExplSyntaxOn
+\keys_define:nn { cas / fig }
+  { unknown .code:n = { \tl_set:Ne \l_fig_pos_tl { \l_keys_key_str } } }
+\keys_define:nn { cas / tbl }
+  { unknown .code:n = { \tl_set:Ne \l_tbl_pos_tl { \l_keys_key_str } } }
+\ExplSyntaxOff
+
+% CAS sets captions in sans (cmss), which has no small caps: take them,
+% silently, from the text font (\textsc{Certify} in the algorithm captions).
+\begingroup\fontencoding{T1}\fontfamily{cmss}\selectfont\endgroup
+\edef\RTIscfont{\rmdefault}
+\DeclareFontShape{T1}{cmss}{m}{sc}{<->ssub * \RTIscfont/m/sc}{}
+
+% sec_abstract.tex ends with \keywords{a, b, c}; CAS wants a \sep b \sep c.
+\ExplSyntaxOn
+\seq_new:N \g__rti_keywords_seq
+\NewDocumentCommand \RTIstorekeywords { m }
+  { \seq_gset_split:Nnn \g__rti_keywords_seq { , } {#1} }
+\NewDocumentCommand \RTIkeywords { }
+  { \seq_use:Nn \g__rti_keywords_seq { \sep } }
+% One highlight per line of highlights.txt (the file Elsevier asks for).
+\ior_new:N \g__rti_highlights_ior
+\NewDocumentCommand \RTIhighlights { }
+  {
+    \ior_open:Nn \g__rti_highlights_ior { highlights.txt }
+    \ior_map_inline:Nn \g__rti_highlights_ior
+      { \tl_if_blank:nF {##1} { \item ##1 } }
+    \ior_close:N \g__rti_highlights_ior
+  }
+\ExplSyntaxOff
+
+% The abstract text with its \keywords line dropped.  CAS writes the abstract
+% environment verbatim to \jobname.abs and reads it back in \maketitle, so the
+% environment holds only this command.  Its optional argument (unused by CAS)
+% must be given: without it the line after \begin{abstract} is lost when it
+% starts with a command.
+\newcommand{\RTIabstract}{\begingroup
+  \renewcommand{\keywords}[1]{}\input{sec_abstract}\endgroup}
 
 % main.tex inputs sec_abstract.tex at the top of the body (the thesis needs
 % that); here the abstract goes in the front matter, so skip it in main.tex.
@@ -29,28 +75,74 @@
 \def\RTIskipabstract#1{\def\RTIthisfile{#1}%
   \ifx\RTIthisfile\RTIabstractname\else\RTIinput{#1}\fi}
 
-\journal{Applied Mathematical Modelling}
-
 \begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
 
-\begin{frontmatter}
-\title{An optimisation approach for supply chain procurement transport
-operational planning with 3D full-truckload constraints and returnable
-transport items}
+% Read sec_abstract.tex once, typeset into a discarded box, for its keywords;
+% then forget the acronyms that pass marked as used.
+\setbox0=\vbox{\renewcommand{\keywords}[1]{\RTIstorekeywords{#1}}%
+  \input{sec_abstract}}
+\acresetall
 
-\author{\Pending{Author names and affiliations}}
+\shorttitle{Procurement transport planning with 3D full-truckload
+constraints and RTIs}
+\shortauthors{J. Moreno et al.}
 
-\begin{abstract}
-\input{sec_abstract}
+\title[mode=title]{An optimisation approach for supply chain procurement
+transport operational planning with 3D full-truckload constraints and
+returnable transport items}
+
+% Authors, ORCIDs and affiliations as in ../CIO2026/main.tex; emails as in
+% ../Clustering/BranchAndPrice.tex.
+\author[1,2]{Juan Moreno}[orcid=0009-0006-6933-3876]
+\cormark[1]
+\ead{jmoreno@cigip.upv.es}
+
+\author[1]{Josefa Mula}[orcid=0000-0002-8447-3387]
+\ead{fmula@cigip.upv.es}
+
+\author[1]{Raul Poler}[orcid=0000-0003-4475-6371]
+\ead{rpoler@cigip.upv.es}
+
+\affiliation[1]{organization={Universitat Polit\`{e}cnica de Val\`{e}ncia,
+              Research Centre on Production Management and Engineering
+              (CIGIP)},
+            addressline={c/ Alarc\'{o}n, 1},
+            postcode={03801},
+            city={Alcoy, Alicante},
+            country={Spain}}
+\affiliation[2]{organization={Universitat Polit\`{e}cnica de Val\`{e}ncia,
+              Valencian Research Institute for Artificial Intelligence
+              (VRAIN)},
+            addressline={Camino de Vera, s/n},
+            postcode={46022},
+            city={Valencia},
+            country={Spain}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}[Abstract]
+\RTIabstract
 \end{abstract}
 
-\begin{keyword}
-\RTIkeywords
-\end{keyword}
-\end{frontmatter}
+\begin{highlights}
+\RTIhighlights
+\end{highlights}
 
+\let\keywords\CASkeywords
+\let\endkeywords\CASendkeywords
+\begin{keywords}
+\RTIkeywords
+\end{keywords}
+
+\maketitle
+
+% Spelled \input, not \RTIinput: vimtex finds the project's files (and so
+% where inverse search may jump) by reading \input{...}.
 \let\input\RTIskipabstract
-\RTIinput{main}
+\input{main}
 \let\input\RTIinput
 
 \printbibliography

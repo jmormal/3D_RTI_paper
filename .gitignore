@@ -18,4 +18,5 @@
 *.snm
 *.vrb
 *.bbl
+*.abs
 /Renderer.pdf

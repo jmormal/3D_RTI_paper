@@ -1,0 +1,63 @@
+% A loaded plant-bound truck: stacks of whole layers on the trailer floor (Section~\ref{sec:problem}).
+% Uses \drawblock{x}{y}{z}{l}{w}{h}{colour}{nx-1}{ny-1}{nz-1} of tikzimports.tex; 1 unit = 2 m.
+\begin{tikzpicture}[x={(1cm,0cm)}, y={(-0.46cm,-0.30cm)}, z={(0cm,1cm)}, line join=round, scale=1.3,
+  lab/.style={font=\scriptsize, align=center, text=black!75, execute at begin node={\hyphenpenalty10000\relax}}]
+  \definecolor{rtiA}{RGB}{52,101,164}\definecolor{rtiB}{RGB}{206,92,0}\definecolor{rtiC}{RGB}{78,154,6}
+  \def\L{6.8}\def\W{1.2}\def\H{1.5}
+  % far walls and floor
+  \fill[black!6] (0,0,0) -- (\L,0,0) -- (\L,0,\H) -- (0,0,\H) -- cycle;     % far side wall
+  \fill[black!10] (0,0,0) -- (0,\W,0) -- (0,\W,\H) -- (0,0,\H) -- cycle;    % front wall
+  \fill[black!3] (0,0,0) -- (\L,0,0) -- (\L,\W,0) -- (0,\W,0) -- cycle;     % floor
+  \draw[black!45] (0,0,\H) -- (\L,0,\H) (0,0,0) -- (\L,0,0) (0,0,0) -- (0,0,\H) (0,0,0) -- (0,\W,0) -- (0,\W,\H) -- (0,0,\H);
+  % cab
+  \drawblock{-1.25}{0.05}{0}{1.1}{1.1}{1.2}{gray}{0}{0}{0}
+  \fill[white, draw=black!55] (-1.2,1.15,0.7) -- (-0.85,1.15,0.7) -- (-0.85,1.15,1.05) -- (-1.2,1.15,1.05) -- cycle;
+  % stacks, far (small y) to near, back (small x) to front
+  % row y = 0: stack type h1 (two RTI r1 per layer, 4 layers), mixed stack, rotated h2 stacks, h3 stacks
+  \drawblock{0}{0}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{0.6}{0}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{2}
+  \drawblock{0.6}{0}{1.05}{0.6}{0.4}{0.4}{rtiB}{0}{0}{0}
+  \drawblock{1.2}{0}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{2}
+  \drawblock{1.6}{0}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{2}
+  \drawblock{2.0}{0}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{2}
+  \drawblock{2.4}{0}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  \drawblock{3.0}{0}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  \drawblock{3.6}{0}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{4.2}{0}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{4.8}{0}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  % row y = 0.4
+  \drawblock{0}{0.4}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{0.6}{0.4}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{2.4}{0.4}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  \drawblock{3.0}{0.4}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  \drawblock{3.6}{0.4}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{4.2}{0.4}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{2}
+  \drawblock{4.8}{0.4}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  % rotated h2 stacks occupy y = 0.6 .. 1.2
+  \drawblock{1.2}{0.6}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{2}
+  \drawblock{1.6}{0.6}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{2}
+  \drawblock{2.0}{0.6}{0}{0.4}{0.6}{0.45}{rtiB}{0}{0}{1}
+  % row y = 0.8
+  \drawblock{0}{0.8}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{0.6}{0.8}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{2.4}{0.8}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  \drawblock{3.0}{0.8}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{0}
+  \drawblock{3.6}{0.8}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{4.2}{0.8}{0}{0.3}{0.4}{0.35}{rtiA}{1}{0}{3}
+  \drawblock{4.8}{0.8}{0}{0.6}{0.4}{0.7}{rtiC}{0}{0}{1}
+  % near walls as outline only (cut-away)
+  \draw[black!55, line width=0.6pt] (0,\W,0) -- (\L,\W,0) -- (\L,0,0) (\L,\W,0) -- (\L,\W,\H) -- (\L,0,\H) -- (\L,0,0) (0,\W,\H) -- (\L,\W,\H);
+  % wheels
+  \foreach \xx in {-0.75,4.6,5.3,6.0} \fill[black!70] (\xx,\W,0) ++(0,0,-0.13) circle (0.13);
+  % labels
+  \draw[black!50] (5.6,0.6,0) -- (6.9,0.6,-0.65) node[lab, anchor=north west] {free space};
+  \node[lab, anchor=south] at (0.9,0,\H+0.12) {mixed stack: layers of\\two compatible RTI types};
+  \draw[black!50] (0.9,0,\H+0.1) -- (0.9,0.2,1.25);
+  \node[lab, anchor=south] at (1.9,0,\H+0.85) {rotated stacks};
+  \draw[black!50] (1.9,0,\H+0.85) -- (1.7,0.3,1.4);
+  % legend
+  \begin{scope}[shift={(7.6,0,1.2)}]
+    \foreach \c/\t/\dz in {rtiA/RTI type $r_1$/0, rtiB/RTI type $r_2$/-0.32, rtiC/RTI type $r_3$/-0.64}
+      {\fill[\c!50, draw=\c] (0,0,\dz) rectangle ++(0.25,0,0.2); \node[lab, anchor=west] at (0.32,0,\dz+0.1) {\t};}
+  \end{scope}
+\end{tikzpicture}

@@ -1,4 +1,6 @@
 \section{Literature Review}
+% Compact citation for table rows: first author et al. (year).
+\providecommand{\tabcite}[1]{\AtNextCite{\defcounter{maxnames}{1}}\textcite{#1}}
 \label{sec:lit}
 
 The goal of this research is to integrate procurement transport operational planning decisions with 3D loading restrictions and \ac{RTI} packaging.
@@ -8,15 +10,15 @@ Therefore, three knowledge bodies have been reviewed: procurement transport\Revi
 \subsubsection*{Procurement transport, inventory and RTI management}
 
 Models that integrate transport and inventory costs during the procurement process are widely studied in the literature.
-\textcite{Fleischmann2015TransportDistribution} distinguish between two main types of transportation within a supply chain: ``procurement transport'', which involves moving materials from suppliers to manufacturing sites, and the ``distribution of goods''.
+\textcite{Fleischmann2015TransportDistribution} distinguish between two main types of transportation within a supply chain: procurement transport, which involves moving materials from suppliers to manufacturing sites, and the distribution of goods.
 This article focuses on procurement transportation.
 Regarding supply chain configurations \autocite{Mosca2019IntegratedReview}: (i) single source to a single destination (SS); (ii) multiple sources to a single destination (MS); (iii) single source to multiple destinations (SM); (iv) multiple sources to multiple destinations (MM).
 Additionally, different transport methods are identified \Revised{by} \textcite{Diaz-Madronero2014AChain}: milk run, less-than-truckload (LTL), full-truckload (FTL).
 We also analyze the formulation of the transportation capacity constraints in the scientific literature.
 
-\textcite{Schoneberg2010AnNetworks} examine the concept of delivery profiles, which define the delivery frequency at a fixed rate. \textcite{Sancak2011Multi-itemPolicy} present a \ac{MILP} model to optimise procurement transport decisions in a SS \ac{SC} configuration using LTL and FTL transport methods. \textcite{Diaz-Madronero2014AChain} present a fuzzy multi-objective integer linear programming (FMOILP) model that focuses on operational procurement transport planning in an automotive supply chain, which involves a single source and a single destination while utilising FTL.
+\textcite{Schoneberg2010AnNetworks} examine the concept of delivery profiles, which define the delivery frequency at a fixed rate. \textcite{Sancak2011Multi-itemPolicy} present a \ac{MILP} model to optimise procurement transport decisions in a SS \ac{SC} configuration using \Revised{FTL transport}. \textcite{Diaz-Madronero2014AChain} present a fuzzy multi-objective integer linear programming (FMOILP) model that focuses on operational procurement transport planning in an automotive supply chain, \Revised{whose transport leg} involves a single source and a single destination while utilising FTL.
 The developed model aims to minimise the number of trucks employed for procurement transport and the inventory level by considering the uncertainties related to transport capacity levels.
-{Integrated procurement transport and production planning is also addressed by \textcite{Hein2016QuantitativeProblem}, by \textcite{Diaz-Madronero2017ADecisions}, employing various shipping modes such as FTL, LTL, and milk-run, and by \textcite{Chitsaz2019ARouting}, as an assembly routing problem.} \textcite{Baller2022OptimizingApproach} optimize procurement transport in an automotive \ac{SC} across multiple sources (570) to a single destination, using FTL, LTL, and courier express service as transportation methods\Revised{, including the reverse flow of empty load carriers}. \Revised{\textcite{Meyer2018TransportIndustry} select transport concepts, including supplier milk runs, for an automotive inbound network.} \textcite{Hashemi-Amiri2023IntegratedApproach} propose an integrated approach to optimize a perishable food supply chain. {In all of them, transport capacity is a volume, a weight or a number of units (Table~\ref{table:ComProTra}). \Revised{In contrast, \textcite{Grunewald2018Multi-itemCapacities} shift orders of a single source between days to fill the trucks of an automotive inbound link, considering detailed loading constraints such as stackable load carriers, bearing load and payload, with a heuristic; ordering based on a volume or a pallet-count capacity leads to more inventory and less efficient transports.} \textcite{Moreno2025TransportRequirementPlanning} propose Transport Requirement Planning (TRP), a conceptual framework that integrates transport with production and inventory decisions, returnable packaging and 3D loading plans; the present paper addresses its FTL, \ac{RTI} and 3D loading components.}
+{Integrated procurement transport and production planning is also addressed by \textcite{Hein2016QuantitativeProblem}, by \textcite{Diaz-Madronero2017ADecisions}, employing various shipping modes such as FTL, LTL, and milk-run, and by \textcite{Chitsaz2019ARouting}, as an assembly routing problem.} \textcite{Baller2022OptimizingApproach} optimize procurement transport in an automotive \ac{SC} across multiple sources (570) to a single destination, using FTL, LTL, and courier express service as transportation methods\Revised{, including the reverse flow of empty load carriers}. \Revised{\textcite{Meyer2018TransportIndustry} select transport concepts, including supplier milk runs, for an automotive inbound network.} \textcite{Hashemi-Amiri2023IntegratedApproach} propose an integrated approach to optimize a perishable food supply chain. {In all of them, transport capacity is a volume, a weight or a number of units (Table~\ref{table:ComProTra}). \Revised{In contrast, \textcite{Grunewald2018Multi-itemCapacities} shift orders of a single source between days to fill the trucks of an automotive inbound link, considering detailed loading constraints such as stackable load carriers, bearing load and payload, with a heuristic; ordering based on a volume or a pallet-count capacity leads to \Revised{equal or} more inventory and less efficient transports.} \textcite{Moreno2025TransportRequirementPlanning} propose Transport Requirement Planning (TRP), a conceptual framework that integrates transport with production and inventory decisions, returnable packaging and 3D loading plans; the present paper addresses its FTL, \ac{RTI} and 3D loading components.}
 
 Some models further integrate the procurement and delivery of \acp{RTI} into the procurement transport literature.
 In this sense, \acp{RTI} are \Revised{supplied} to the supplier, who loads the items and sends them to \Revised{the} customer.
@@ -31,78 +33,79 @@ The SM supply chain integrates forward flows of full \acp{RTI} from a single ven
 
 Container loading problems encompass a subset of geometric assignment problems known as cutting and packing ($C\&P$) problems.
  {\textcite{Wascher2007AnProblems} develop a typology that has become the standard in the $C\&P$ literature, based on five criteria: dimensionality of space, kind of assignment (input minimisation or output maximisation), assortment of small items, assortment of large objects and shape of small items.}
-In that typology's names, the problems cited below are the single large object placement problem (SLOPP) and the multiple identical large object placement problem (MILOPP) on the output-maximisation side, and the single stock size cutting stock problem (SSSCSP) and the single and multiple bin size bin packing problems (SBSBPP, MBSBPP) on the input-minimisation side.
+In that typology's names, the problems cited below are the single large object placement problem (SLOPP)\Revised{, the single knapsack problem (SKP)} and the multiple identical large object placement problem (MILOPP) on the output-maximisation side, and the single stock size cutting stock problem (SSSCSP) and the single and multiple bin size bin packing problems (SBSBPP, MBSBPP) on the input-minimisation side.
 
 \Revised{One of the first} mathematical programming model\Revised{s} in a scientific journal to describe the container-loading problem was developed \Revised{by} \textcite{Chen1995EUROPEANProblem}, where the authors introduced an \ac{MILP} model to address the 3D input minimisation problem by considering rotations and containers of varying dimensions.
-\textcite{Junqueira2012Three-dimensionalConstraints} propose an alternative \ac{MILP} formulation using binary encoding for box position, with loading and cargo constraints to ensure the static and dynamic stability of the cargo, and the same authors integrate multidrop constraints in \textcite{Junqueira2012MIP-basedConstraints}. \textcite{Bortfeldt2013ConstraintsReview} identify constraints for $C\&P$. \textcite{2016Paquay} propose an \ac{MILP} model for the MBSBPP that considers box rotation, container load bearing, weight distribution, stability and fragility of items. \textcite{Mahvash2018} introduce a \Revised{heuristic} resolution procedure for the SBSBPP through the column generation technique, where the columns that are generated are the loading configurations of a single bin. \textcite{Silva2019ExactProblems} study SLOPP models with 3D constraints and compare the discretised and the continuous formulations with subsequent modifications; the discretised formulation performs the best for instances with similar sized boxes, but it encounters memory limitations for large instances. \textcite{Kurpel2020TheProblems} introduce exact approaches to solve input minimisation and output maximisation problems for container-loading problems, considering practical constraints, such as orientation, separation of boxes and vertical stability. \textcite{Alonso2020AConstraints} tackle a practical container-loading problem with time-sensitive constraints, addressing dynamic stability constraints while stacking products on pallets and loading them onto trucks according to delivery dates over a planning horizon of several days, with axle-weight limits. \textcite{GimenezPalacios2026IntegratedPalletTruckLoading} integrate the selection of pallets of several sizes with truck loading under axle-weight and stability constraints in an integer model tested on 300 instances derived from real data.
+\textcite{Junqueira2012Three-dimensionalConstraints} propose an alternative \ac{MILP} formulation using binary encoding for box position, with \Revised{load-bearing} and cargo constraints to ensure the static and dynamic stability of the cargo, and the same authors integrate multidrop constraints in \textcite{Junqueira2012MIP-basedConstraints}. \textcite{Bortfeldt2013ConstraintsReview} identify constraints for \Revised{3D} $C\&P$. \textcite{2016Paquay} propose an \ac{MILP} model for the MBSBPP that considers box rotation, container load bearing, weight distribution, stability and fragility of items. \textcite{Mahvash2018} introduce a \Revised{heuristic} resolution procedure for the SBSBPP through the column generation technique, where the columns that are generated are the loading configurations of a single bin. \textcite{Silva2019ExactProblems} study SLOPP \Revised{and SKP} models with 3D constraints and compare the discretised and the continuous formulations with subsequent modifications; the discretised formulation performs the best for instances with similar sized boxes, but it encounters memory limitations for large \Revised{or heterogeneous} instances. \textcite{Kurpel2020TheProblems} introduce exact approaches to solve input minimisation and output maximisation problems for container-loading problems, considering practical constraints, such as orientation, separation of boxes and vertical stability. \textcite{Alonso2020AConstraints} tackle a practical container-loading problem with time-sensitive constraints, addressing dynamic stability constraints while stacking products on pallets and loading them onto trucks according to delivery dates over a planning horizon of several days, with axle-weight limits. \textcite{GimenezPalacios2026IntegratedPalletTruckLoading} integrate the selection of pallets of several sizes with truck loading under axle-weight and stability constraints in an integer model tested on 300 instances derived from real data.
 
 One noteworthy trend in $C\&P$ is integrating loading problems with routing, known as capacitated vehicle-routing problem with 3D or 2D loading constraints (3L-CVRP or 2L-CVRP).
 \textcite{Junqueira2013AnConstraints} present a \ac{MILP} model with binary encodings for 3L-CVRP by including loading, cargo and multidrop constraints.
-The combination of these two NP-hard problems requires using heuristics and metaheuristics for real-world instances \autocite{Wei2015AConstraints,Dominguez2016UsingFleet}; \textcite{Ali2022On-lineApproaches} classify the solution approaches for offline packing.
+The combination of these two NP-hard problems requires using heuristics and metaheuristics for \Revised{large} instances \autocite{Wei2015AConstraints,Dominguez2016UsingFleet}; \textcite{Ali2022On-lineApproaches} classify the solution approaches for offline packing.
 Another noteworthy trend is to use reinforcement learning techniques to solve $C\&P$ \autocite{Que2023SolvingLearning,Zhao2022LearningPacking}.
  {\textcite{Hokama2026InventoryRouting2DLoading} define the inventory routing problem with 2D loading constraints; 88 of the 201 optimal plans of the same problem without packing constraints \Revised{(which keeps area and weight capacities)} cannot be packed, the closest result to our volumetric versus 3D comparison.} \Revised{For Renault's inbound network (ROADEF/EURO challenge 2022), items are packed into stacks and assigned to trucks so as to minimise truck and plant inventory costs, with a two-phase matheuristic \autocite{Schulte2025TwoPhaseTruckLoading} and by column generation over loaded trucks with heuristic pricing \autocite{Willemsen2025ColumnGenerationTruckLoading}.}
 
 \subsection{Research Gaps \& Methodology}
 
 Here, we discuss the main differences between the \ac{RTISC} model proposal and those reviewed.
-The key distinction of the \ac{RTISC} model compared to the existing literature is the incorporation of 3D loading constraints, with vertical stability ensured by construction (Section~\ref{sec:problem}), \Revised{into multi-period procurement transport with closed-loop \ac{RTI} management,} to model transport capacity with a view to reducing the likelihood of infeasible outcomes. \Revised{To the best of our knowledge, no previous work plans procurement transport over multiple periods with 3D truck loading and closed-loop \ac{RTI} management: \textcite{Grunewald2018Multi-itemCapacities}\Revised{, \textcite{Alonso2020AConstraints}, \textcite{Schulte2025TwoPhaseTruckLoading}} and \textcite{Hokama2026InventoryRouting2DLoading} consider loading constraints over several periods without closed-loop \ac{RTI} management, \textcite{Xu2024CyclicPickupDelivery3D} the 3D loading of \acp{RTI} without inventory, and the remaining models represent truck capacity as a volume, a weight or a number of units (Table~\ref{table:ComProTra}).}
+The key distinction of the \ac{RTISC} model compared to the existing literature is the incorporation of 3D loading constraints, with vertical stability ensured by construction (Section~\ref{sec:problem}), \Revised{into multi-period procurement transport with closed-loop \ac{RTI} management,} to model transport capacity with a view to reducing the likelihood of infeasible outcomes. \Revised{To the best of our knowledge, no previous work plans procurement transport over multiple periods with 3D truck loading and closed-loop \ac{RTI} management: \textcite{Grunewald2018Multi-itemCapacities}\Revised{, \textcite{Alonso2020AConstraints}, \textcite{Schulte2025TwoPhaseTruckLoading}} and \textcite{Hokama2026InventoryRouting2DLoading} consider loading constraints over several periods without closed-loop \ac{RTI} management, \textcite{Xu2024CyclicPickupDelivery3D} the 3D loading of \acp{RTI} without inventory, and the remaining models represent truck capacity as a volume, a weight or a number of units (Table~\ref{table:ComProTra} and Figure~\ref{fig:positioning}).}
 Table~\ref{table:ComProTra} presents a comparison of inventory modelling, transport modelling, and supply chain configuration.
 The \ac{RTISC} approach is based on a SS supply chain configuration, and takes into account the FTL transportation mode.
-\begin{table}[!ht]
-	\caption{Comparison of procurement transport models}
-	\label{table:ComProTra}
-	\begin{adjustbox}{width=\textwidth}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}
-			\hline
-			Article                                                                            &
-			\begin{tabular}[c]{@{}l@{}} Supply Chain \\ Configuration\end{tabular}             &
-			\begin{tabular}[c]{@{}l@{}}Decision\\  level\end{tabular}                          &
-			 {\begin{tabular}[c]{@{}l@{}}Multi-\\period\end{tabular}}                   &
-			\begin{tabular}[c]{@{}l@{}}Transportation \\ Mode\end{tabular}                     &
-			\begin{tabular}[c]{@{}l@{}}Transportation \\ Capacity \\   Constraint\end{tabular} &
-			\begin{tabular}[c]{@{}l@{}}Transportation\\  Cost\end{tabular}                     &
-			\begin{tabular}[c]{@{}l@{}}Inventory\\  Capacity \\ Restriction\end{tabular}       &
-			\acp{RTI}                                                                          &
-			\begin{tabular}[c]{@{}l@{}}\ac{RTI}\\ flow\end{tabular}                            &
-			\begin{tabular}[c]{@{}l@{}}Inventory\\  Costs\end{tabular}                         &
-			\begin{tabular}[c]{@{}l@{}}Safety \\ Stocks\end{tabular}                           &
-			\begin{tabular}[c]{@{}l@{}}Modelling \\ Framework\end{tabular}                                                                                                                                                                                                                \\ \hline \
-			\autocite{Schoneberg2010AnNetworks}                                                & MS           & T           &  {X} & FTL|LTL           & V              & X           & X           &                &               & X           &             & MILP            \\ \hline
-			\autocite{Sancak2011Multi-itemPolicy}                                              & SS           & O           &  {X} & FTL|LTL           & V              & X           &             &                &               & X           & X           & MILP            \\ \hline
-			\autocite{Diaz-Madronero2014AChain}                                                & SS           & O           &  {X} & FTL               & UH             & X           &             &                &               & X           & X           & FMOILP          \\ \hline
-       {\autocite{Zhang2015ReturnablePackagingAutomotive}} &  {MM} &  {T} &  &  &  &  {X} &  & {M\Revised{|NF}} &  {F|E} &  {X} &  {X} &  {AM} \\ \hline
-       {\autocite{Park2015ContainerFleetSizing}} &  {SM} &  {T} &  &  &  {UH} &  &  &  {M|F} &  {F|E} &  &  {X} &  {AM|SIM} \\ \hline
-      \Revised{\autocite{Hariga2016ProductContainerInventory}} & \Revised{SS} & \Revised{T} &  & \Revised{FTL} & \Revised{UH} & \Revised{X} &  & \Revised{S|NF} & \Revised{F|E} & \Revised{X} &  & \Revised{MINLP} \\ \hline
-			\autocite{Hein2016QuantitativeProblem}                                             & MS           & O           &  {X} & MR                & V              & X           &             &                &               & X           &             & MILP            \\ \hline
-			\autocite{Diaz-Madronero2017ADecisions}                                            & MS           & T           &  {X} & FTL|LTL|MR        & V              & X           & X           &                &               & X           & X           & MILP            \\ \hline
-      \Revised{\autocite{Grunewald2018Multi-itemCapacities}} & \Revised{SS} & \Revised{O} & \Revised{X} & \Revised{FTL} & \Revised{3D|W} & \Revised{X} &  &  &  & \Revised{X} &  & \Revised{H} \\ \hline
-			\autocite{Meyer2018TransportIndustry}                                              & MS           & T|O         &  {X} & MR|FTL            & V              & X           & X           &                &               & X           &             & MILP            \\ \hline
-			\autocite{Chitsaz2019ARouting}                                                     & MS           & T|O         &  {X} & MR                & V              & X           & X           &                &               & X           &             & MILP            \\ \hline
-       {\autocite{Na2019ReusablePackagingAutomotive}} &  {SS} &  {T} &  &  &  &  &  &  {S|NF} &  {F|E} &  {X} &  &  {SIM} \\ \hline
-			\autocite{Baller2022OptimizingApproach}                                            & MS           & O           &  {X} & MR|FTL|LTL|CES    & V|W            & X           & X           &                & \Revised{F|E} &             & X           & MILP            \\ \hline
-       {\autocite{Lakhmi2022RTIShortTermPlanning}} &  {MM} &  {T} &  &  {FTL} &  {UH} &  {X} &  &  {M|F} &  {E} &  &  {X} &  {MILP} \\ \hline
-			\autocite{Hashemi-Amiri2023IntegratedApproach}                                     & MS           & T           &             & MR                & V              & X           &             &                &               &             &             & CCP             \\ \hline
-      \Revised{\autocite{Londono2023IRPBackhaulRTI}} & \Revised{SM} & \Revised{O} & \Revised{X} & \Revised{MR} & \Revised{UH} & \Revised{X} & \Revised{X} & \Revised{S|NF} & \Revised{F|E} & \Revised{X} &  & \Revised{MILP} \\ \hline
-			\autocite{SOYSAL2023101504}                                                        & SM           &  {O} &  {X} & MR                &  {V}    & X           &             & S\Revised{|F} & F|E           & X           &  {X} & MILP            \\ \hline
-			\autocite{GUO2024104339}                                                           & MM           &  {O} &             &                   & UH             & X           & X           & S|NF           & F|E           & X           &             &  {MINLP} \\ \hline
-			\autocite{Zhang17012024}                                                           & SM           & O           &  {X} & MR                & UH             & X           & X           & M|NF           & F|E           & X           &             &  {ILP}   \\ \hline
-			\Revised{\autocite{Xu2024CyclicPickupDelivery3D}} & \Revised{MS} & \Revised{O} &  & \Revised{MR} & \Revised{3D|W} & \Revised{X} &  & \Revised{M|NF} & \Revised{F|E} &  &  & \Revised{GTS} \\ \hline
-			% Filas verificadas con los PDF (azul, lit_new/paper_reports/).
-			 {\autocite{Yavrucu2025ModelingClosedLoopIRP}}                              &  {MM} &  {O} &  {X} &  {MR}      &  {UH}   &  {X} &  {X} &  {M|NF} &  {F|E} &  {X} &             &  {MILP}  \\ \hline
-			 {\autocite{Chen2025IntegratedProductionTransportationRTI}}                 &  {MM} &  {O} &  {X} &  {FTL}     &  {UH}   &  {X} &  {X} &  {S|F}  &  {F|E} &  {X} &             &  {MILP}  \\ \hline
-			 {\autocite{Guzman2026HybridMILPDeep}}                                      &  {SS} &  {O} &  {X} &                   &  {UH}   &  {X} &  {X} & {S\Revised{|NF}} &  {F|E} &  {X} &             &  {MILP}  \\ \hline
-			 {\autocite{Boulaouinat2026EmptyPackagingPooling}}                          &  {MM} &  {O} &             &  {FTL|LTL} &  {V}    &  {X} &             & {M\Revised{|NF}} &  {E}   &             &             &  {MILP}  \\ \hline
-			 {\autocite{Zhang2026BranchPriceCutMilkRun}}                                &  {MS} &  {O} &  {X} &  {MR}      &  {W}    &  {X} &             &  {M|NF} &  {F|E} &  {X} &             &  {MILP}  \\ \hline
-			 {\autocite{Hokama2026InventoryRouting2DLoading}}                           &  {SM} &  {O} &  {X} &  {MR}      &  {2D|W} &  {X} &  {X} &                &               &  {X} &             &  {ILP}   \\ \hline
-			This paper (\ac{RTISC})                                                            & SS           & O           &  {X} & FTL               & 3D|W           & X           &             & M|F            & F|E           & X           & X           & \ac{MILP}       \\ \hline
-		\end{tabular}
-	\end{adjustbox}
-	\begin{tablenotes}
-		\scriptsize
-		\item  \textbf{Abbreviations.}  \textbf{T} (tactical), \textbf{O} \Revised{(operational);} \textbf{FTL} (full-truck load), \textbf{LTL} (less-than-truck load), \textbf{MR} (milk-run), \textbf{CES} (courier express service); \textbf{V} (volumetric\Revised{: volume or loading metres}), \textbf{W} (weight), \textbf{UH} \Revised{(number of units or \acp{RTI} per vehicle)}, \textbf{3D} (\Revised{stack-based} 3D loading constraints),  {\textbf{2D} (2D loading constraints)}; \textbf{CCP} chance-constrained programming; \Revised{\textbf{MILP}, \textbf{MINLP}, \textbf{ILP} (mixed-integer linear, mixed-integer non-linear, integer linear programming), \textbf{FMOILP} (fuzzy multi-objective integer linear programming);} \Revised{\textbf{GTS} greedy and tabu search heuristic; \Revised{\textbf{H} heuristic;}}  {\textbf{AM} analytical model, \textbf{SIM} simulation;} \textbf{S}, \textbf{M} (single, multiple \ac{RTI} types), \textbf{NF}, \textbf{F} (non-foldable, foldable \acp{RTI}\Revised{; F also covers nestable \acp{RTI}, i.e.\ empty \acp{RTI} take less truck space than full ones}).
-		\ac{RTI} flow: \textbf{F} (forward flow of full \acp{RTI}), \textbf{E} (return flow of empty \acp{RTI}).
-	\end{tablenotes}
-\end{table}
+\begin{figure}[!htbp]
+	\centering
+	\resizebox{0.5\columnwidth}{!}{\input{Tikz_positioning}}
+	\caption{\Revised{Positioning of the reviewed works by the three streams this paper combines; full classifications are given in Tables~\ref{table:ComProTra} and~\ref{table:ComCP}.}}
+	\label{fig:positioning}
+\end{figure}
+
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{30mm}*{12}{c}@{}}
+	\caption{Comparison of procurement transport models}\label{table:ComProTra}\\
+	\toprule
+	Article & \makecell{Supply\\chain} & Level & \makecell{Multi-\\period} & Mode & \makecell{Transport\\capacity} & \makecell{Transport\\cost} & \makecell{Inventory\\capacity} & \acp{RTI} & \makecell{\ac{RTI}\\flow} & \makecell{Inventory\\costs} & \makecell{Safety\\stocks} & Framework \\
+	\midrule
+	\endfirsthead
+	\multicolumn{13}{@{}l}{\textit{Table~\thetable\ (continued)}}\\
+	\toprule
+	Article & \makecell{Supply\\chain} & Level & \makecell{Multi-\\period} & Mode & \makecell{Transport\\capacity} & \makecell{Transport\\cost} & \makecell{Inventory\\capacity} & \acp{RTI} & \makecell{\ac{RTI}\\flow} & \makecell{Inventory\\costs} & \makecell{Safety\\stocks} & Framework \\
+	\midrule
+	\endhead
+	\midrule
+	\multicolumn{13}{r@{}}{\textit{continued on next page}}\\
+	\endfoot
+	\bottomrule
+	\multicolumn{13}{@{}p{\linewidth}@{}}{\scriptsize \textbf{Abbreviations.}  \textbf{T} (tactical), \textbf{O} \Revised{(operational);} \textbf{FTL} (full-truck load), \textbf{LTL} (less-than-truck load), \textbf{MR} (milk-run), \textbf{CES} (courier express service); \textbf{V} (volumetric\Revised{: volume or loading metres}), \textbf{W} (weight), \textbf{UH} \Revised{(number of units or \acp{RTI} per vehicle)}, \textbf{3D} (\Revised{stack-based} 3D loading constraints),  {\textbf{2D} (2D loading constraints)}; \textbf{CCP} chance-constrained programming; \Revised{\textbf{CG} column generation;} \Revised{\textbf{MILP}, \textbf{MINLP}, \textbf{ILP} (mixed-integer linear, mixed-integer non-linear, integer linear programming), \textbf{FMOILP} (fuzzy multi-objective integer linear programming);} \Revised{\textbf{GTS} greedy and tabu search heuristic; \Revised{\textbf{H} heuristic;}}  {\textbf{AM} analytical model, \textbf{SIM} simulation;} \textbf{S}, \textbf{M} (single, multiple \ac{RTI} types), \textbf{NF}, \textbf{F} (non-foldable, foldable \acp{RTI}\Revised{; F also covers nestable \acp{RTI}, i.e.\ empty \acp{RTI} take less truck space than full ones}). 		\ac{RTI} flow: \textbf{F} (forward flow of full \acp{RTI}), \textbf{E} (return flow of empty \acp{RTI}).}\\
+	\endlastfoot
+	\tabcite{Schoneberg2010AnNetworks} & MS & T & {X} & FTL|LTL & \Revised{V|W} & X &  &  &  & X &  & MILP \\
+	\tabcite{Sancak2011Multi-itemPolicy} & SS & O & {X} & \Revised{FTL} & \Revised{UH} & X &  &  &  & X & X & MILP \\
+	\tabcite{Diaz-Madronero2014AChain} & SS & O & {X} & FTL & UH & X &  &  &  & X & X & FMOILP \\
+	{\tabcite{Zhang2015ReturnablePackagingAutomotive}} & {MM} & {T} &  &  &  & {X} &  & {M\Revised{|NF}} & {F|E} & {X} & {X} & {AM} \\
+	{\tabcite{Park2015ContainerFleetSizing}} & {SM} & {T} &  &  & {UH} &  &  & {M|F} & {F|E} &  & {X} & {AM|SIM} \\
+	\Revised{\tabcite{Hariga2016ProductContainerInventory}} & \Revised{SS} & \Revised{T} &  & \Revised{FTL} & \Revised{UH} & \Revised{X} &  & \Revised{S|NF} & \Revised{F|E} & \Revised{X} &  & \Revised{MINLP} \\
+	\tabcite{Hein2016QuantitativeProblem} & MS & O & {X} & MR & \Revised{UH} & X & \Revised{X} &  &  & X &  & MILP \\
+	\tabcite{Diaz-Madronero2017ADecisions} & MS & T & {X} & FTL|LTL|MR & V & X & X &  &  & X & X & MILP \\
+	\Revised{\tabcite{Grunewald2018Multi-itemCapacities}} & \Revised{SS} & \Revised{O} & \Revised{X} & \Revised{FTL} & \Revised{3D|W} & \Revised{X} &  &  &  &  &  & \Revised{H} \\
+	\tabcite{Meyer2018TransportIndustry} & MS & \Revised{T} & {X} & \Revised{FTL|LTL|MR} & \Revised{W} & X &  &  &  & X &  & MILP \\
+	\tabcite{Chitsaz2019ARouting} & MS & T|O & {X} & MR & V & X & X &  &  & X &  & MILP \\
+	{\tabcite{Na2019ReusablePackagingAutomotive}} & {SS} & {T} &  &  &  &  &  & {S|NF} & {F|E} & {X} &  & {SIM} \\
+	\tabcite{Baller2022OptimizingApproach} & MS & \Revised{T} & {X} & MR|FTL|LTL|CES & V|W & X & X & \Revised{M|NF} & \Revised{F|E} &  & X & MILP \\
+	{\tabcite{Lakhmi2022RTIShortTermPlanning}} & {MM} & {T} &  & {FTL} & {UH} & {X} &  & {M|F} & {E} &  & {X} & {MILP} \\
+	\tabcite{Hashemi-Amiri2023IntegratedApproach} & MS & \Revised{O} &  & MR & \Revised{W} & X &  &  &  &  &  & CCP \\
+	\Revised{\tabcite{Londono2023IRPBackhaulRTI}} & \Revised{SM} & \Revised{O} & \Revised{X} & \Revised{MR} & \Revised{UH} & \Revised{X} & \Revised{X} & \Revised{S|NF} & \Revised{F|E} & \Revised{X} &  & \Revised{MILP} \\
+	\tabcite{SOYSAL2023101504} & SM & {O} & {X} & MR & {V} & X &  & S\Revised{|F} & F|E & X & {X} & MILP \\
+	\tabcite{GUO2024104339} & MM & {O} &  &  & UH & X & X & S|NF & F|E & X &  & {MINLP} \\
+	\tabcite{Zhang17012024} & SM & O & {X} & MR & UH & X & X & M|NF & F|E & X &  & {ILP} \\
+	\Revised{\tabcite{Xu2024CyclicPickupDelivery3D}} & \Revised{MS} & \Revised{O} &  & \Revised{MR} & \Revised{3D|W} & \Revised{X} &  & \Revised{M|NF} & \Revised{F|E} &  &  & \Revised{GTS} \\
+	{\tabcite{Yavrucu2025ModelingClosedLoopIRP}} & {MM} & {O} & {X} & {MR} & {UH} & {X} & {X} & {M|NF} & {F|E} & {X} &  & {MILP} \\
+	{\tabcite{Chen2025IntegratedProductionTransportationRTI}} & {MM} & {O} & {X} & {FTL} & {UH} & {X} & {X} & {S|F} & {F|E} & {X} &  & {MILP} \\
+	{\tabcite{Guzman2026HybridMILPDeep}} & {SS} & {O} & {X} &  & {UH} & {X} & {X} & {S\Revised{|NF}} & {F|E} & {X} &  & {MILP} \\
+	{\tabcite{Boulaouinat2026EmptyPackagingPooling}} & {MM} & {O} &  & {FTL|LTL} & {V} & {X} &  & {M\Revised{|NF}} & {E} &  &  & {MILP} \\
+	{\tabcite{Zhang2026BranchPriceCutMilkRun}} & {MS} & {O} & {X} & {MR} & {W} & {X} &  & {M|NF} & {F|E} & {X} &  & {MILP} \\
+	\Revised{\tabcite{Schulte2025TwoPhaseTruckLoading}} & \Revised{MM} & \Revised{O} & \Revised{X} & \Revised{MR} & \Revised{3D|W} & \Revised{X} &  &  &  & \Revised{X} &  & \Revised{MILP|H} \\
+	\Revised{\tabcite{Willemsen2025ColumnGenerationTruckLoading}} & \Revised{MM} & \Revised{O} & \Revised{X} & \Revised{MR} & \Revised{3D|W} & \Revised{X} &  &  &  & \Revised{X} &  & \Revised{CG} \\
+	{\tabcite{Hokama2026InventoryRouting2DLoading}} & {SM} & {O} & {X} & {MR} & {2D|W} & {X} & {X} &  &  & {X} &  & {ILP} \\*
+	\midrule
+	This paper (\ac{RTISC}) & SS & O & {X} & FTL & 3D|W & X &  & M|F & F|E & X & X & \ac{MILP} \\
+\end{longtable}}
 
 On the other hand, the \ac{RTISC} model diverges from those proposed in the \Revised{$C\&P$} literature in several aspects (Table~\ref{table:ComCP}).
 Firstly, the  {number of containers of each type} (small items or boxes in the $C\&P$ literature)  {loaded in each truck is} yet to be defined, as  {it} depends on the inventory levels of each product.
@@ -111,136 +114,54 @@ Therefore, we simultaneously solve an input minimisation and output maximisation
 Input minimisation comes because we want to find the minimum number of trucks needed.
 Meanwhile, output maximization comes from the FTL and the transport costs. \Revised{Column generation over complete container or truck loads has been solved with heuristic pricing \autocite{Mahvash2018,Willemsen2025ColumnGenerationTruckLoading}, and branch and price has been applied with routes as columns coupled through inventory \autocite{Zhang2026BranchPriceCutMilkRun}; here, each column is a stack layout of a truck, priced by a \ac{MILP} that holds every loading constraint, inside a multi-period master coupled through inventory.}
 
-\begin{table}
-	\caption{Comparison of C\&P problems}
-	\label{table:ComCP}
-	\begin{adjustbox}{width=\textwidth}
-		\begin{tabular}{|c|c|c|c|c|c|c|c|} \hline
-			Article                                                              & Problem type      & Resolution procedure & Orientation & Weight      & Load Balance & Stability   &  {Multi-period} \\
-			\hline
-			\autocite{Chen1995EUROPEANProblem}                                   & MBSBPP            & EM                   & X           &             & X            &             &                        \\ \hline
-			\autocite{Junqueira2012Three-dimensionalConstraints}                 & SLOPP             & EM                   &             & X           &              & X           &                        \\ \hline
-      \Revised{\autocite{Junqueira2012MIP-basedConstraints}} & \Revised{SLOPP} & \Revised{EM} &  &  &  & \Revised{X} &  \\ \hline
-      \Revised{\autocite{Junqueira2013AnConstraints}} & \Revised{3L-CVRP} & \Revised{EM} &  & \Revised{X} &  & \Revised{X} &  \\ \hline
-      \Revised{\autocite{Wei2015AConstraints}} & \Revised{2L-CVRP} & \Revised{H} &  &  &  &  &  \\ \hline
-			\autocite{2016Paquay}                                                & MBSBPP            & EM                   & X           & X           & X            & X           &                        \\ \hline
-      \Revised{\autocite{Dominguez2016UsingFleet}} & \Revised{2L-CVRP} & \Revised{H} &  &  &  &  &  \\ \hline
-			\autocite{Mahvash2018}                                               & SBSBPP            & CG                   & X           &             &              &             &                        \\ \hline
-      \Revised{\autocite{Grunewald2018Multi-itemCapacities}} & \Revised{SSSCSP} & \Revised{H} &  & \Revised{X} &  &  & \Revised{X} \\ \hline
-      \Revised{\autocite{Silva2019ExactProblems}} & \Revised{SLOPP|SKP} & \Revised{EM} &  &  &  &  &  \\ \hline
-			\autocite{Kurpel2020TheProblems}                                     & SLOPP|SBSBPP      & EM                   & X           &             &              & X           &                        \\ \hline
-			\autocite{Alonso2020AConstraints}                                    & SSSCSP            & GRASP                &             & X           & X            & X           & X                      \\ \hline % Revised: orientation fixed (floor grid, no rotation)
-      \Revised{\autocite{Zhao2022LearningPacking}} & \Revised{3D-BPP} & \Revised{RL} &  &  &  & \Revised{X} &  \\ \hline
-      \Revised{\autocite{Que2023SolvingLearning}} & \Revised{3D packing} & \Revised{RL} &  &  &  &  &  \\ \hline
-			 {\autocite{Xu2024CyclicPickupDelivery3D}}                    &  {3L-CVRP} &  {GTS}        &  {X} &  {X} &              &  {X} &                        \\ \hline
-      \Revised{\autocite{Schulte2025TwoPhaseTruckLoading}} & \Revised{MBSBPP} & \Revised{MH} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} \\ \hline
-      \Revised{\autocite{Willemsen2025ColumnGenerationTruckLoading}} & \Revised{MBSBPP} & \Revised{CG} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} \\ \hline
-			 {\autocite{GimenezPalacios2026IntegratedPalletTruckLoading}} &  {SLOPP}   &  {EM}         &  {X} &  {X} &  {X}  &  {X} &                        \\ \hline
-			 {\autocite{Hokama2026InventoryRouting2DLoading}}             &  {2L-IRP}  &  {EM}         &  {X} &  {X} &              &             &  {X}            \\ \hline
-			This paper (\ac{RTISC})                                              & SSSCSP \& MILOPP  & \ac{BP}              & X           & X           &              & X           & X                      \\ \hline
-		\end{tabular}
-	\end{adjustbox}
-	\begin{tablenotes}
-		\scriptsize
-		\item  \textbf{Abbreviations.}  \textbf{EM} (Exact Methods), \textbf{CG} (Column Generation), \textbf{GRASP} (greedy randomised adaptive search procedure), \textbf{BP} (\acl{BP}).  {\textbf{GTS} (greedy and tabu search heuristic). \Revised{\textbf{H} (heuristic).} \textbf{2L-IRP} (inventory routing problem with 2D loading constraints).} \Revised{\textbf{SKP} (single knapsack problem), \textbf{3D-BPP} (three-dimensional bin packing problem), \textbf{MH} (matheuristic), \textbf{RL} (reinforcement learning).}
-	\end{tablenotes}
-\end{table}
+{\scriptsize\setlength{\tabcolsep}{2.2pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{42mm}*{8}{c}@{}}
+	\caption{Comparison of C\&P problems}\label{table:ComCP}\\
+	\toprule
+	Article & Problem type & \makecell{Resolution\\procedure} & Orientation & \Revised{\makecell{Weight\\limit}} & \Revised{\makecell{Load\\bearing}} & \makecell{Load\\balance} & Stability & \makecell{Multi-\\period} \\
+	\midrule
+	\endfirsthead
+	\multicolumn{9}{@{}l}{\textit{Table~\thetable\ (continued)}}\\
+	\toprule
+	Article & Problem type & \makecell{Resolution\\procedure} & Orientation & \Revised{\makecell{Weight\\limit}} & \Revised{\makecell{Load\\bearing}} & \makecell{Load\\balance} & Stability & \makecell{Multi-\\period} \\
+	\midrule
+	\endhead
+	\midrule
+	\multicolumn{9}{r@{}}{\textit{continued on next page}}\\
+	\endfoot
+	\bottomrule
+	\multicolumn{9}{@{}p{\linewidth}@{}}{\scriptsize \textbf{Abbreviations.}  \textbf{EM} (Exact Methods), \textbf{CG} (Column Generation), \textbf{GRASP} (greedy randomised adaptive search procedure), \textbf{BP} (\acl{BP}).  {\textbf{GTS} (greedy and tabu search heuristic). \Revised{\textbf{H} (heuristic).} \textbf{2L-IRP} (inventory routing problem with 2D loading constraints).} \Revised{\textbf{SKP} (single knapsack problem), \textbf{ODP} (open dimension problem), \textbf{MILOPP} (multiple identical large object placement problem), \textbf{SSSCSP} (single stock size cutting stock problem), \textbf{3D-BPP} (three-dimensional bin packing problem), \textbf{MH} (matheuristic), \textbf{RL} (reinforcement learning).}}\\
+	\endlastfoot
+	\tabcite{Chen1995EUROPEANProblem} & MBSBPP & EM & X &  &  & X &  &  \\
+	\tabcite{Junqueira2012Three-dimensionalConstraints} & SLOPP & EM & \Revised{X} &  & \Revised{X} &  & X &  \\
+	\Revised{\tabcite{Junqueira2012MIP-basedConstraints}} & \Revised{SLOPP} & \Revised{EM|H} & \Revised{X} &  &  &  & \Revised{X} &  \\
+	\Revised{\tabcite{Junqueira2013AnConstraints}} & \Revised{3L-CVRP} & \Revised{EM} &  &  & \Revised{X} &  & \Revised{X} &  \\
+	\Revised{\tabcite{Wei2015AConstraints}} & \Revised{2L-CVRP} & \Revised{H} &  & \Revised{X} &  &  &  &  \\
+	\tabcite{2016Paquay} & MBSBPP & EM & X &  & \Revised{X} & X & X &  \\
+	\Revised{\tabcite{Dominguez2016UsingFleet}} & \Revised{2L-CVRP} & \Revised{H} & \Revised{X} & \Revised{X} &  &  &  &  \\
+	\tabcite{Mahvash2018} & SBSBPP & CG & X &  &  &  &  &  \\
+	\Revised{\tabcite{Grunewald2018Multi-itemCapacities}} & \Revised{SSSCSP} & \Revised{H} & \Revised{X} & \Revised{X} & \Revised{X} &  &  & \Revised{X} \\
+	\Revised{\tabcite{Silva2019ExactProblems}} & \Revised{SLOPP|SKP} & \Revised{EM} & \Revised{X} &  &  &  &  &  \\
+	\tabcite{Kurpel2020TheProblems} & \Revised{MILOPP|SSSCSP} & EM & X &  &  &  & X &  \\
+	\tabcite{Alonso2020AConstraints} & SSSCSP & GRASP &  & X &  & X & X & X \\ % Revised: orientation fixed (floor grid, no rotation)
+	\Revised{\tabcite{Zhao2022LearningPacking}} & \Revised{3D-BPP} & \Revised{RL} & \Revised{X} &  &  &  & \Revised{X} &  \\
+	\Revised{\tabcite{Que2023SolvingLearning}} & \Revised{ODP} & \Revised{RL} & \Revised{X} &  &  &  &  &  \\
+	{\tabcite{Xu2024CyclicPickupDelivery3D}} & {3L-CVRP} & {GTS} & {X} & {X} & \Revised{X} &  & {X} &  \\
+	\Revised{\tabcite{Schulte2025TwoPhaseTruckLoading}} & \Revised{MBSBPP} & \Revised{MH} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} \\
+	\Revised{\tabcite{Willemsen2025ColumnGenerationTruckLoading}} & \Revised{MBSBPP} & \Revised{CG} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} & \Revised{X} \\
+	{\tabcite{GimenezPalacios2026IntegratedPalletTruckLoading}} & {SLOPP} & {EM} & {X} & {X} &  & {X} & {X} &  \\
+	{\tabcite{Hokama2026InventoryRouting2DLoading}} & {2L-IRP} & {EM} & {X} & {X} &  &  &  & {X} \\*
+	\midrule
+	This paper (\ac{RTISC}) & SSSCSP \& MILOPP & \ac{BP} & X & X & \Revised{X} &  & X & X \\
+\end{longtable}}
 
 Based on the literature review and the identified research gaps, our proposal is structured according to the steps depicted in Figure \ref{fig:tikz1}.
 
-\begin{figure}[!ht]
+\begin{figure}[!htbp]
 	\centering
-	\resizebox{0.85\columnwidth}{!}{
-		\begin{tikzpicture}[node distance=2cm, auto, thick]
-
-			% Define styles
-			\tikzstyle{block} = [rectangle, draw, fill=blue!40, text width=14em, text centered,  minimum height=3em]
-			\tikzstyle{sideblock} = [rectangle, draw, fill=white, text width=10em, text centered, rounded corners, minimum height=2em]
-			\tikzstyle{grayblock} = [rectangle, draw, fill=gray!20, text width=13em, text centered, rounded corners, minimum height=2.5em]
-			\tikzstyle{line} = [draw, -Latex]
-			\tikzstyle{plainline} = [draw]
-			\tikzstyle{dashedline} = [draw, dashed, gray, thick, -Latex]
-
-			% Central nodes
-			\node [block] (literature) {Literature Review};
-			\node [grayblock, below=0.35cm of literature] (research) {Research Gap};
-			\node [block, below=0.35cm of research] (problem) {Problem Statement};
-			\node [grayblock, below=0.35cm of problem] (3dMilp) {\acs{RTISC}};
-			\node [grayblock, below=0.35cm of 3dMilp] (3dMH) {\acs{RTISCBP}};
-			\node [block, below=0.35cm of 3dMH] (experiments) {Computational Experiments};
-			\node [grayblock, below=0.35cm of experiments] (procedure) {Resolution \\ Procedure Comparison};
-			\node [grayblock, below=0.35cm of procedure] (comparison) {Model Comparison};
-			\node[ aux_gene_group,fit=(comparison) (procedure)] (gr1) {};
-
-			\node [block, below=0.35cm of comparison] (case) {Is a Volumetric \\ Capacity Adequate?};
-
-			% Side nodes
-			\node [sideblock, above=1cm of literature] (model) {Modelling \& \\ Resolution Approach};
-			\node [sideblock, left=1cm of literature] (procurement) {Procurement Transport};
-			\node [sideblock, right=1cm of literature] (3D) {3D Container Loading};
-
-			% Draw edges for side nodes (with dashed gray lines and arrows)
-			\path [dashedline] (3D) -- (literature);
-			\path [dashedline] (model) -- (literature);
-			\path [dashedline] (procurement) -- (literature);
-
-			% Side nodes
-			\node [sideblock, left=1cm of 3dMH] (MILP) {MILP};
-			\node [sideblock, right=1cm of 3dMH] (MetaHeuristic) {Column Generation};
-
-			% Draw edges for side nodes (with dashed gray lines and arrows)
-			\path [dashedline] (MILP) -- (3dMH);
-			\path [dashedline] (MetaHeuristic) -- (3dMH);
-
-			% % Side nodes
-			% \node [sideblock, above left=1.25cm and 1cm of comparison] (small) {Small Instances};
-			% \node [sideblock, below=0.5cm of small] (medium) {Medium Instances};
-			% \node [sideblock, below=0.5cm of medium] (large) {Large Instances};
-
-			% Side nodes
-			\node [sideblock, left=0.5cm of gr1] (medium) {Size Ladder};
-
-			\node [sideblock, above=0.5cm of medium] (small) {Volumetric Check};
-			\node [sideblock, below=0.5cm of medium] (large) {36-Instance Benchmark};
-
-			\coordinate (center13) at ($(procedure.west)!1/3!(procedure.south west)$);
-			\coordinate (center12) at ($(procedure.west)$);
-			\coordinate (center23) at ($(procedure.west)!2/3!(procedure.north west)$);
-
-			% Draw edges for side nodes (with dashed gray lines and arrows)
-			\path [dashedline] (small.east) -- (center23) ;
-			\path [dashedline] (medium.east)  -- (center12) ;
-			\path [dashedline](large.east)  -- (center13) ;
-
-			\coordinate (ccenter13) at ($(comparison.west)!1/3!(comparison.south west)$);
-			\coordinate (ccenter12) at ($(comparison.west)$);
-			\coordinate (ccenter23) at ($(comparison.west)!2/3!(comparison.north west)$);
-
-			% Draw edges for side nodes (with dashed gray lines and arrows)
-			\path [dashedline] (small.east) -- (ccenter23) ;
-			\path [dashedline] (medium.east)  -- (ccenter12) ;
-			\path [dashedline](large.east)  -- (ccenter13) ;
-
-			% Draw edges for central nodes and gray nodes
-			\path [plainline] (literature)  -- (research);
-			\path [line] (research) -- (problem);
-			\path [plainline] (problem)  -- (3dMilp);
-			\path [plainline] (3dMilp)  -- (3dMH);
-			\path [line] (3dMH) -- (experiments);
-			\path [plainline] (experiments)  -- (procedure);
-			\path [plainline] (procedure)  -- (comparison);
-			\path [line] (comparison) -- (case);
-
-			% Side nodes
-			\node [sideblock, right=1cm of comparison] (reference) {With respect \Revised{to} \textcite{Diaz-Madronero2014AChain}};
-
-			% Draw edges for side nodes (with dashed gray lines and arrows)
-			\path [dashedline] (reference) -- (comparison);
-
-		\end{tikzpicture}
-	}
-	\caption{Research Methodology}
+	\resizebox{0.72\columnwidth}{!}{\input{Tikz_methodology}}
+	\caption{Research methodology}
 	\label{fig:tikz1}
 \end{figure}
 
-\FloatBarrier
+\FloatBarrier  % removed for now: lets Section 3 follow Table 2; revisit figure placement at final layout

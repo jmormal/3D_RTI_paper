@@ -1,0 +1,94 @@
+\begin{figure}[!ht]
+	\centering
+	\resizebox{0.85\columnwidth}{!}{
+		\begin{tikzpicture}[node distance=2cm, auto, thick]
+
+			% Define styles
+			\tikzstyle{block} = [rectangle, draw, fill=blue!40, text width=14em, text centered,  minimum height=3em]
+			\tikzstyle{sideblock} = [rectangle, draw, fill=white, text width=10em, text centered, rounded corners, minimum height=2em]
+			\tikzstyle{grayblock} = [rectangle, draw, fill=gray!20, text width=13em, text centered, rounded corners, minimum height=2.5em]
+			\tikzstyle{line} = [draw, -Latex]
+			\tikzstyle{plainline} = [draw]
+			\tikzstyle{dashedline} = [draw, dashed, gray, thick, -Latex]
+
+			% Central nodes
+			\node [block] (literature) {Literature Review};
+			\node [grayblock, below=0.35cm of literature] (research) {Research Gap};
+			\node [block, below=0.35cm of research] (problem) {Problem Statement};
+			\node [grayblock, below=0.35cm of problem] (3dMilp) {\acs{RTISC}};
+			\node [grayblock, below=0.35cm of 3dMilp] (3dMH) {\acs{RTISCBP}};
+			\node [block, below=0.35cm of 3dMH] (experiments) {Computational Experiments};
+			\node [grayblock, below=0.35cm of experiments] (procedure) {Resolution \\ Procedure Comparison};
+			\node [grayblock, below=0.35cm of procedure] (comparison) {Model Comparison};
+			\node[ aux_gene_group,fit=(comparison) (procedure)] (gr1) {};
+
+			\node [block, below=0.35cm of comparison] (case) {Is a Volumetric \\ Capacity Adequate?};
+
+			% Side nodes
+			\node [sideblock, above=1cm of literature] (model) {Modelling \& \\ Resolution Approach};
+			\node [sideblock, left=1cm of literature] (procurement) {Procurement Transport};
+			\node [sideblock, right=1cm of literature] (3D) {3D Container Loading};
+
+			% Draw edges for side nodes (with dashed gray lines and arrows)
+			\path [dashedline] (3D) -- (literature);
+			\path [dashedline] (model) -- (literature);
+			\path [dashedline] (procurement) -- (literature);
+
+			% Side nodes
+			\node [sideblock, left=1cm of 3dMH] (MILP) {MILP};
+			\node [sideblock, right=1cm of 3dMH] (MetaHeuristic) {Column Generation};
+
+			% Draw edges for side nodes (with dashed gray lines and arrows)
+			\path [dashedline] (MILP) -- (3dMH);
+			\path [dashedline] (MetaHeuristic) -- (3dMH);
+
+			% % Side nodes
+			% \node [sideblock, above left=1.25cm and 1cm of comparison] (small) {Small Instances};
+			% \node [sideblock, below=0.5cm of small] (medium) {Medium Instances};
+			% \node [sideblock, below=0.5cm of medium] (large) {Large Instances};
+
+			% Side nodes
+			\node [sideblock, left=0.5cm of gr1] (medium) {Size Ladder};
+
+			\node [sideblock, above=0.5cm of medium] (small) {Volumetric Check};
+			\node [sideblock, below=0.5cm of medium] (large) {36-Instance Benchmark};
+
+			\coordinate (center13) at ($(procedure.west)!1/3!(procedure.south west)$);
+			\coordinate (center12) at ($(procedure.west)$);
+			\coordinate (center23) at ($(procedure.west)!2/3!(procedure.north west)$);
+
+			% Draw edges for side nodes (with dashed gray lines and arrows)
+			\path [dashedline] (small.east) -- (center23) ;
+			\path [dashedline] (medium.east)  -- (center12) ;
+			\path [dashedline](large.east)  -- (center13) ;
+
+			\coordinate (ccenter13) at ($(comparison.west)!1/3!(comparison.south west)$);
+			\coordinate (ccenter12) at ($(comparison.west)$);
+			\coordinate (ccenter23) at ($(comparison.west)!2/3!(comparison.north west)$);
+
+			% Draw edges for side nodes (with dashed gray lines and arrows)
+			\path [dashedline] (small.east) -- (ccenter23) ;
+			\path [dashedline] (medium.east)  -- (ccenter12) ;
+			\path [dashedline](large.east)  -- (ccenter13) ;
+
+			% Draw edges for central nodes and gray nodes
+			\path [plainline] (literature)  -- (research);
+			\path [line] (research) -- (problem);
+			\path [plainline] (problem)  -- (3dMilp);
+			\path [plainline] (3dMilp)  -- (3dMH);
+			\path [line] (3dMH) -- (experiments);
+			\path [plainline] (experiments)  -- (procedure);
+			\path [plainline] (procedure)  -- (comparison);
+			\path [line] (comparison) -- (case);
+
+			% Side nodes
+			\node [sideblock, right=1cm of comparison] (reference) {With respect \Revised{to} \textcite{Diaz-Madronero2014AChain}};
+
+			% Draw edges for side nodes (with dashed gray lines and arrows)
+			\path [dashedline] (reference) -- (comparison);
+
+		\end{tikzpicture}
+	}
+	\caption{Research Methodology}
+	\label{fig:tikz1}
+\end{figure}

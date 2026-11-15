@@ -5,9 +5,9 @@ A plant assembles products supplied by a single supplier over a finite
 horizon. Every product travels in exactly one type of RTI: a rigid
 container, \emph{erected} while it carries product and \emph{folded}
 when empty, so one physical container occupies two different volumes
-depending on which way it is moving. The supplier packs its production
+depending on which way it is moving \Revised{(Figure~\ref{fig:rtifold})}. The supplier packs its production
 into erected RTIs and ships them to the plant; the plant consumes the
-product, folds the containers and returns them. Both legs are run with
+product, folds the containers and returns them \Revised{(Figure~\ref{fig:rtiflow})}. Both legs are run with
 identical trailers, every dispatch costs the same whatever it carries,
 and a trailer may be dispatched only if it is full. A dispatch arrives
 after a lead time of $lt\ge1$ periods and is available at neither end
@@ -16,6 +16,20 @@ cover the next periods of its own activity. What has to be decided is,
 per direction and period, how many trucks go, what each carries and
 what consequently sits in stock; the cost is the number of dispatches
 plus the \Revised{product} inventory held.
+
+\begin{figure}[!htbp]
+	\centering
+	\resizebox{0.6\columnwidth}{!}{\input{Tikz_rtifold}}
+	\caption{\Revised{A foldable RTI erected (full) and folded (empty): folding changes its height, $r_{pr}$ or $r_{sr}$, but not its footprint $a_r$.}}
+	\label{fig:rtifold}
+\end{figure}
+
+\begin{figure}[!htbp]
+	\centering
+	\resizebox{0.9\columnwidth}{!}{\input{Tikz_rtiflow}}
+	\caption{\Revised{The closed loop of RTIs between supplier and plant, with the main variables and parameters of Section~\ref{sec:model}.}}
+	\label{fig:rtiflow}
+\end{figure}
 
 Two features separate this from a transport-and-inventory model. The
 two flows are coupled through the containers themselves --- the plant
@@ -27,4 +41,11 @@ rather than a capacity inequality: a load whose volume and weight both
 fit may still have no arrangement inside the trailer. Loading is
 represented through \emph{stacks} of whole homogeneous layers rather
 than through the placement of individual RTIs, which makes the stacks
-self-supporting, so no vertical-stability constraint is needed.
+self-supporting, so no vertical-stability constraint is needed. \Revised{Each layer of a stack is homogeneous (all RTIs in a layer share a single type), while different layers of the same stack may carry different compatible RTI types; folding affects RTI height, and hence the number of layers that fit in a stack, but not the stack footprint. Stacks must not overlap and must be contained within the truck's floor, and may be rotated by~90$^\circ$ on the truck floor. The total stack height is bounded by the truck height, the weight borne by the bottom of each stack is bounded by a crush-limit cap, and the truck's total weight is bounded (Figure~\ref{fig:stacks}).}
+
+\begin{figure}[!htbp]
+	\centering
+	\resizebox{\columnwidth}{!}{\input{Tikz_stacks}}
+	\caption{\Revised{Products, RTI types and stacks: (a) each product travels in one RTI type and a stack type holds compatible RTI types; (b) a stack of whole layers, erected and folded; (c) stacks on the truck floor.}}
+	\label{fig:stacks}
+\end{figure}

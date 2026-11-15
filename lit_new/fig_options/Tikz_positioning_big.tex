@@ -1,0 +1,35 @@
+% Positioning of the reviewed works (Section~\ref{sec:lit}); names follow Tables 1 and 2.
+\begin{tikzpicture}[font=\small,
+  ttl/.style={align=center, font=\small\bfseries},
+  refs/.style={align=center, font=\scriptsize, inner sep=1pt},
+  card/.style={align=center, font=\scriptsize, fill=white, fill opacity=0.72, text opacity=1,
+               rounded corners=2pt, inner sep=2.5pt},
+  tag/.style={font=\scriptsize\itshape, text=black!55},
+  me/.style={draw=black!85, line width=1pt, fill=white, rounded corners=3pt, align=center,
+             font=\footnotesize\bfseries, inner sep=4pt}]
+  \definecolor{cP}{RGB}{52,101,164}\definecolor{cL}{RGB}{206,92,0}\definecolor{cR}{RGB}{78,154,6}
+  \def\rr{4.35}
+  \coordinate (P) at (0,2.05); \coordinate (L) at (-2.35,-1.8); \coordinate (R) at (2.35,-1.8);
+  \begin{scope}[blend group=multiply]
+    \fill[cP!13] (P) circle (\rr);
+    \fill[cL!13] (L) circle (\rr);
+    \fill[cR!13] (R) circle (\rr);
+  \end{scope}
+  \draw[cP!75, line width=1pt] (P) circle (\rr);
+  \draw[cL!75, line width=1pt] (L) circle (\rr);
+  \draw[cR!75, line width=1pt] (R) circle (\rr);
+  % titles
+  \node[ttl, text=cP!85!black, anchor=south] at (0,6.5) {Multi-period procurement transport and inventory};
+  \node[ttl, text=cL!85!black, anchor=north] at (-3.55,-6.3) {Truck and container loading (2D, 3D)};
+  \node[ttl, text=cR!85!black, anchor=north] at (3.55,-6.3) {Closed-loop RTI management};
+  % one stream only
+  \node[refs] at (0,4.35) {Sch\"oneberg et al.\ 2010; Sancak and Salman 2011\\D\'iaz-Madro\~nero et al.\ 2014, 2017; Hein et al.\ 2016\\Meyer and Amberg 2018; Chitsaz et al.\ 2019\\Baller et al.\ 2022; Hashemi-Amiri et al.\ 2023};
+  \node[refs] at (-4.35,-2.9) {Chen et al.\ 1995\\Junqueira et al.\ 2012a, 2012b\\Paquay et al.\ 2016; Mahvash et al.\ 2018\\Silva et al.\ 2019; Kurpel et al.\ 2020\\Alonso et al.\ 2020\\Gim\'enez-Palacios et al.\ 2026\\[3pt]{\itshape routing:} Junqueira et al.\ 2013\\Wei et al.\ 2015; Dom\'inguez et al.\ 2016\\[3pt]{\itshape learning:} Zhao et al.\ 2022\\Que et al.\ 2023};
+  \node[refs] at (4.45,-2.9) {Zhang et al.\ 2015\\Park and Kim 2015\\Na et al.\ 2019\\Guo et al.\ 2024};
+  % two streams
+  \node[card] at (-2.45,1.0) {{\itshape\color{black!55} loading, no closed loop}\\[1pt]Grunewald et al.\ 2018\\Schulte and Wetzel 2025\\Willemsen and van Rossum 2025\\Hokama et al.\ 2026};
+  \node[card] at (2.5,1.0) {{\itshape\color{black!55} RTIs, aggregate capacity}\\[1pt]Hariga et al.\ 2016; Lakhmi et al.\ 2022\\Londo\~no et al.\ 2023; Soysal et al.\ 2023\\Zhang et al.\ 2024, 2026\\Yavrucu et al.\ 2025; Chen et al.\ 2025\\Guzm\'an et al.\ 2026\\Boulaouinat et al.\ 2027};
+  \node[card] at (0,-4.45) {{\itshape\color{black!55} no inventory}\\[1pt]Xu et al.\ 2024};
+  % all three
+  \node[me] at (0,-0.6) {This paper\\(\acs{RTISC})};
+\end{tikzpicture}

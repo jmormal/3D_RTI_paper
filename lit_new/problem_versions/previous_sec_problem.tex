@@ -1,0 +1,85 @@
+\section{Problem Description}
+
+The objective is to minimise the transportation and inventory holding
+costs of a manufacturing site by integrating procurement transport,
+RTI management and inventory decisions with full-truckload (FTL)
+loading constraints expressed in a stack-based form. The supply chain
+under study has a single source and a single destination. Products are
+shipped in different RTI types. RTIs are not placed individually in
+three dimensions but are grouped into vertical \emph{stacks} whose
+2D footprints are placed on the truck floor. Each stack type has a
+fixed footprint and is compatible with a subset of RTI types; each
+layer of a stack is homogeneous (all RTIs in a layer share a single
+type), while different layers of the same stack may carry different
+compatible RTI types. The total stack height is bounded by the truck
+height and the weight borne by the bottom of each stack is bounded by
+a crush-limit cap. Trucks carry full RTIs from the supplier to the
+plant and return folded empties from the plant to the supplier;
+folding affects RTI height, and hence the number of layers that fit in
+a stack, but not the stack footprint.
+
+The assembler's demand drives the procurement process because it
+determines the optimal quantity of each product to procure from the
+supplier to the manufacturing site. Raw materials and assembled parts
+are produced at the supplier, packed in their corresponding RTI, and
+transported under FTL. Each RTI carries a single product type at any
+given time, and each product is shipped in a single RTI type. Once
+full RTIs arrive at the plant, the products are consumed and the RTIs
+are emptied, folded and returned to the supplier.
+
+Stacks must not overlap and must be contained within the truck's
+floor; the truck's total weight is bounded; and the per-stack weight
+cap is respected with \emph{period-exact} knowledge of the products
+loaded in each slot, so that crush-limit tests reflect the actual
+period's load rather than a worst-case bound. Stacks may be rotated
+by~90$^\circ$ on the truck floor. Because stacks are self-supporting
+by construction, no additional vertical-stability constraints are
+required. As FTL is the mode of transport, trucks must reach a minimum
+volume utilisation measured on the RTI volumes effectively loaded.
+Minimum coverage stock is enforced on future demand.
+
+\paragraph{Initial data.}
+\begin{itemize}
+    \item \textbf{Product data:} initial inventory, periodic demand
+    (in full RTIs) at the plant and at the supplier, product-to-RTI
+    mapping, weight of each full RTI.
+    \item \textbf{RTI data:} height when full and when folded, weight
+    of a folded RTI, volume.
+    \item \textbf{Stack data:} footprint $(p_h, q_h)$ of each stack
+    type $h\in H$, set of compatible RTI types $R(h)$, and, for each
+    $r\in R(h)$, number of RTIs per layer $n_{hr}$.
+    \item \textbf{Transport data:} number of available trucks, truck
+    length/width/height, truck weight capacity, per-stack weight cap,
+    minimum truck volume utilisation.
+\end{itemize}
+
+\paragraph{To determine.}
+\begin{itemize}
+    \item A set of loading configurations (LCs), each specifying the
+    stack-type assignment, 2D placement and orientation of its slots,
+    and the number of layers of each compatible RTI type in each slot.
+    \item The number of trucks used per day and the LC they employ.
+    \item The number of full RTIs of each product loaded in each slot
+    per period (plant-bound trucks) and the number of folded RTIs of
+    each type loaded per truck (supplier-bound trucks).
+    \item The resulting inventory of full and folded RTIs at both
+    nodes.
+\end{itemize}
+
+\paragraph{Subject to.}
+\begin{itemize}
+    \item 2D non-overlap and containment of stacks on the truck floor,
+    with allowed 90$^\circ$ rotation.
+    \item Per-stack height budget.
+    \item Per-stack crush-limit weight cap, period-exact on plant-bound
+    trucks and deterministic on supplier-bound trucks.
+    \item Per-truck weight capacity.
+    \item Minimum truck volume utilisation.
+    \item Minimum coverage stock.
+\end{itemize}
+
+\paragraph{In order to:}
+\begin{itemize}
+    \item Minimise total transportation cost.
+    \item Minimise total inventory holding cost.
+\end{itemize}

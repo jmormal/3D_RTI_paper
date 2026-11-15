@@ -1,0 +1,29 @@
+% Research methodology; section numbers come from the labels, so they follow the outline.
+\begin{tikzpicture}[font=\small, node distance=4mm and 6mm,
+  box/.style={draw=cP!70, rounded corners=3pt, fill=cP!8, align=center, text width=64mm, minimum height=9mm},
+  side/.style={draw=black!50, dashed, rounded corners=3pt, fill=white, align=center, text width=44mm, font=\footnotesize, minimum height=8mm},
+  exp/.style={draw=black!40, rounded corners=3pt, fill=black!4, align=center, text width=52mm, font=\footnotesize, minimum height=15mm},
+  q/.style={draw=cL!80, thick, rounded corners=3pt, fill=cL!10, align=center, text width=74mm, minimum height=10mm},
+  arr/.style={-{Latex[length=2mm]}, thick, black!70}, dsh/.style={-{Latex[length=2mm]}, dashed, black!45}]
+  \definecolor{cP}{RGB}{52,101,164}\definecolor{cL}{RGB}{206,92,0}
+  \node[box] (lit) {Literature review and research gap (Section~\ref{sec:lit})};
+  \node[box, below=of lit] (prob) {Problem description (Section~\ref{sec:problem})};
+  \node[box, below=of prob] (model) {Model formulation (Section~\ref{sec:model})\\\footnotesize \acs{RTISC}: \ac{MILP} with stack-based 3D loading};
+  \node[side, right=12mm of model] (vol) {\acs{VRTISC}: volumetric capacity\\(benchmark built on\\\textcite{Diaz-Madronero2014AChain})};
+  \node[box, below=of model, text width=86mm] (bp) {Dantzig--Wolfe decomposition and branch and price (Section~\ref{sec:decomp})\\[1pt]\footnotesize columns = complete truck layouts $\cdot$ \ac{MILP} pricing\\\footnotesize flow-first construction $\cdot$ certified volumetric lower bound};
+  \node[exp, below=11mm of bp, xshift=-29mm] (e1) {\textbf{Generated experiments}\\[1pt]branch and price vs.\ compact model,\\3D vs.\ volumetric capacity};
+  \node[exp, right=4mm of e1] (e2) {\textbf{Case study}\\[1pt]automotive first-tier supplier,\\plans vs.\ company practice};
+  \begin{scope}[on background layer]
+    \node[draw=black!30, dashed, rounded corners=4pt, fit=(e1)(e2), inner sep=3mm,
+          label={[font=\footnotesize, text=black!60, anchor=north west]south west:Experiments and validation (Section~\ref{sec:results})}] (expbox) {};
+  \end{scope}
+  \node[q, below=11mm of expbox] (ans) {Conclusions and further research (Section~\ref{sec:conclusions})\\\footnotesize Is a volumetric capacity adequate?};
+  \draw[arr] (lit) -- (prob);
+  \draw[arr] (prob) -- (model);
+  \draw[dsh] (model) -- node[below, font=\scriptsize, text=black!55]{relaxation} (vol);
+  \draw[arr] (model) -- (bp);
+  \draw[dsh] (vol.south) |- ([yshift=2mm]bp.east);
+  \draw[arr] (bp.south) -- ++(0,-5.5mm) -| (e1.north);
+  \draw[arr] (bp.south) -- ++(0,-5.5mm) -| (e2.north);
+  \draw[arr] (expbox.south) -- (ans.north);
+\end{tikzpicture}

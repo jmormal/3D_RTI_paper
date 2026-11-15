@@ -1,0 +1,34 @@
+% Closed loop between supplier and plant (Section~\ref{sec:problem}).
+\begin{tikzpicture}[font=\small,
+  node/.style={draw=black!70, rounded corners=4pt, fill=black!3, minimum width=46mm, minimum height=44mm},
+  stock/.style={draw=black!60, rounded corners=2pt, align=center, font=\footnotesize, minimum width=34mm, minimum height=9mm},
+  full/.style={stock, fill=cP!14, draw=cP!80},
+  empty/.style={stock, fill=cR!14, draw=cR!80},
+  leg/.style={-{Latex[length=2.6mm]}, line width=1.4pt},
+  inner/.style={-{Latex[length=2mm]}, thick, black!65},
+  note/.style={font=\scriptsize, align=center, text=black!70, execute at begin node={\hyphenpenalty10000\relax}}]
+  \definecolor{cP}{RGB}{52,101,164}\definecolor{cR}{RGB}{78,154,6}\definecolor{cL}{RGB}{206,92,0}
+  % nodes
+  \node[node] (S) at (0,0) {};
+  \node[node] (Pl) at (9.2,0) {};
+  \node[font=\bfseries, anchor=south] at (S.north) {Supplier};
+  \node[font=\bfseries, anchor=south] at (Pl.north) {Plant};
+  \node[full]  (Sf) at (0,1.15) {Full RTIs\\(stock of product $n$)};
+  \node[empty] (Se) at (0,-1.15) {Folded RTIs\\(stock of type $r$)};
+  \node[full]  (Pf) at (9.2,1.15) {Full RTIs\\(stock of product $n$)};
+  \node[empty] (Pe) at (9.2,-1.15) {Folded RTIs\\(stock of type $r$)};
+  % inside the nodes
+  \draw[inner] (Se.north) -- node[right, note]{erect, fill with\\production} (Sf.south);
+  \draw[inner] (Pf.south) -- node[left, note]{consume,\\empty, fold} (Pe.north);
+  % legs
+  \draw[leg, cP!85] (Sf.east) -- node[above, note, text=cP!90!black]{\textbf{plant-bound trucks}: erected RTIs with product}
+                                 node[below, note]{arrive after lead time $lt$} (Pf.west);
+  \draw[leg, cR!80!black] (Pe.west) -- node[below, note, text=cR!60!black]{\textbf{supplier-bound trucks}: folded empty RTIs}
+                                 node[above, note]{arrive after lead time $lt$} (Se.east);
+  % coverage stock
+  \node[note, anchor=north] at ([yshift=-1mm]S.south) {coverage stock on both\\full and folded RTIs};
+  \node[note, anchor=north] at ([yshift=-1mm]Pl.south) {coverage stock on both\\full and folded RTIs};
+  % coupling
+  \node[draw=cL!80, fill=cL!8, rounded corners=3pt, align=center, font=\scriptsize, text width=95mm] at (4.6,-3.45)
+    {\textbf{Coupling:} the supplier can fill only the RTIs it has received back, and the plant can return only the RTIs it has emptied, so a shortage of empties delays deliveries one lead time later.};
+\end{tikzpicture}

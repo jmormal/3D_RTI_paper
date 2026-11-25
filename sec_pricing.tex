@@ -1,13 +1,13 @@
 \section{The pricing problem}
 \label{sec:pricing}
 
-The pricing problem of class $(g,t)$ \emph{is} the block of 3D-SCPTOP
+The pricing problem of class $(g,t)$ \emph{is} the block of the \acs{RTISC}
 with the quantifier over $\mathcal{B}$ removed: it designs one truck ---
 its slots, stacks, orientations, positions and load --- so as to
 maximise the dual value of its load, and it is the only place where the
 geometry lives. The rows are those of Section~\ref{sec:model}, with $g$
 supplying the data and the master the duals; the only additions are the
-valid inequalities \eqref{bp:PP-areacut}. There is one such problem per
+valid inequalities \eqref{bp:PP-cap}--\eqref{bp:PP-areacut}. There is one such problem per
 direction, $(\mathrm{PP}^{g})$. With $c$ the commodity index and
 $w_{c}$, $\gamma_{gc}$, $r_{gc}$ as in Section~\ref{sec:columns},
 $\mathrm{image}_{c}$ is $\overline{V}_{n}$ respectively
@@ -17,7 +17,7 @@ $V^{\mathrm{e}}_{r}$, and the partition programme
 \begin{align}
   \min\;\; & \eta^{K}cK\cdot Z \;-\; \sum_{c}\pi_{ct}\,\mathrm{image}_{c}
     && \bar c = z-\mu_{gt} \label{bp:PP-objective}\\
-  & \widehat{X}_{i} \le Z && \forall i \in \mathcal{I} \label{bp:PP-slot-active}\\
+  & \overline{X}_{i} \le Z && \forall i \in \mathcal{I} \label{bp:PP-slot-active}\\
   & \mathit{LX}_{ih} + \mathit{LY}_{ih} = X_{ih}
     && \forall h \in H,\, i \in \mathcal{I} \label{bp:PP-orient}\\
   & \sum_{r \in R(h)} r_{gr}\,L_{ihr} \le \mathit{rK}\cdot X_{ih}
@@ -30,13 +30,13 @@ $V^{\mathrm{e}}_{r}$, and the partition programme
     \quad
     \mathit{PY}_{j} + \delta^{y}_{j} \le \mathit{PY}_{i} + M^{y}(1-D_{ij})
     && \forall i<j \label{bp:PP-nonov-y2}\\
-  & A_{ij}+B_{ij}+C_{ij}+D_{ij} \ge \widehat{X}_{i}+\widehat{X}_{j}-1
+  & A_{ij}+B_{ij}+C_{ij}+D_{ij} \ge \overline{X}_{i}+\overline{X}_{j}-1
     && \forall i<j \label{bp:PP-cover}\\
   & \mathit{PX}_{i} + \delta^{x}_{i} \le \mathit{pK},
     \qquad
     \mathit{PY}_{i} + \delta^{y}_{i} \le \mathit{qK}
     && \forall i \in \mathcal{I} \label{bp:PP-cont-x}\\
-  & \widehat{X}_{i+1} \le \widehat{X}_{i}
+  & \overline{X}_{i+1} \le \overline{X}_{i}
     && \forall i \le |\mathcal{I}|-1 \label{bp:PP-sym}\\
   & \sum_{c}\gamma_{gc}\,\mathrm{image}_{c}
       \;\ge\;\alpha\,\Gamma_{K}\,(Z-1+\theta) \label{bp:PP-util}\\
@@ -57,8 +57,8 @@ the empty column; the block keeps $Z$, charges it $\eta^{K}cK\cdot Z$,
 and excludes the empty column by fixing $Z=1$. The oracles carry two
 implied rows bounding the occupied floor area, \eqref{bp:PP-areacut};
 \eqref{bp:PP-cap} restates the floor on the layer \emph{capacity}
-rather than on the load, as the compact model's
-\eqref{sb:eq:util-cap} does:
+rather than on the load, with $\hat w_{sr}=w^{\mathrm{f}}_{r}$ and
+$\hat w_{pr}=\max_{n\in M(r)}w_{n}$:
 \begin{align}
   & \sum_{h,\,r \in R(h)} \gamma_{gr}\,n_{hr}\,\overline{L}_{hr}
       \;\ge\;\alpha\,\Gamma_{K}\,(Z-1+\theta), \qquad
@@ -71,9 +71,8 @@ rather than on the load, as the compact model's
       \;\ge\;\alpha\,\mathit{pK}\cdot\mathit{qK}\,(Z-1+\theta).
     \label{bp:PP-areacut}
 \end{align}
-\eqref{bp:PP-cap} is \eqref{sb:eq:util-cap} with the block index
-dropped, and \eqref{bp:PP-areacut} holds because, under the footprint
-consistency of Section~\ref{sb:sec:symm}, a stack holds at most $rK$
+\eqref{bp:PP-areacut} holds because, under the footprint
+consistency of Section~\ref{sec:model}, a stack holds at most $rK$
 times its footprint area of volume, so a truck full by volume occupies
 at least a fraction $\alpha$ of its floor.
 
@@ -82,9 +81,9 @@ at least a fraction $\alpha$ of its floor.
 
 Plant-bound, $g=\mathrm{p}$, with $\mathrm{image}_{n}=\overline{V}_{n}$:
 \begin{align}
-  & \sum_{n \in M(r)} V_{in} \;\le\; \sum_{h\,:\,r \in R(h)} n_{hr}\,L_{ihr}
+  & \sum_{n \in M(r)} V_{in} \;=\; \sum_{h\,:\,r \in R(h)} n_{hr}\,L_{ihr}
     && \forall i \in \mathcal{I},\, r \in R \label{bp:PP-p-slot-cap}\\
-  & V_{in} \;\le\; \bar u^{V}_{n}\,Z
+  & V_{in} \;\le\; u^{V}_{n}\,Z
     && \forall i \in \mathcal{I},\, n \in N \label{bp:PP-p-slot-link}\\
   & \sum_{n \in N} w_{n}\,\overline{V}_{n} \;\le\; \mathit{pK}^{w}\,Z
     \label{bp:PP-p-truck-w}\\
@@ -94,9 +93,9 @@ Plant-bound, $g=\mathrm{p}$, with $\mathrm{image}_{n}=\overline{V}_{n}$:
 and supplier-bound, $g=\mathrm{s}$, with
 $\mathrm{image}_{r}=V^{\mathrm{e}}_{r}$:
 \begin{align}
-  & V^{\mathrm{e}}_{r} \;\le\; \sum_{h\,:\,r \in R(h)} n_{hr}\,\overline{L}_{hr}
+  & V^{\mathrm{e}}_{r} \;=\; \sum_{h\,:\,r \in R(h)} n_{hr}\,\overline{L}_{hr}
     && \forall r \in R \label{bp:PP-s-empty-cap}\\
-  & V^{\mathrm{e}}_{r} \;\le\; \bar u^{\mathrm{e}}_{r}\,Z
+  & V^{\mathrm{e}}_{r} \;\le\; u^{\mathrm{e}}_{r}\,Z
     && \forall r \in R \label{bp:PP-s-empty-link}\\
   & \sum_{r \in R} w^{\mathrm{f}}_{r}\,V^{\mathrm{e}}_{r}
       \;\le\; \mathit{pK}^{w}\,Z \label{bp:PP-s-truck-w}\\

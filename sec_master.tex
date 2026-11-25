@@ -92,10 +92,10 @@ which Section~\ref{sec:branching} branches.
 
 \begin{proposition}[equivalence]
 \label{prop:equiv}
-MP and 3D-SCPTOP have the same optimal value.
+MP and the \acs{RTISC} have the same optimal value.
 \end{proposition}
 \begin{proof}
-Each used truck $(g,k,t)$ of a 3D-SCPTOP solution induces a load vector
+Each used truck $(g,k,t)$ of a \acs{RTISC} solution induces a load vector
 satisfying its direction's column conditions, read off its own layout
 with $\ell_{ir}=L_{g,i,h_{i},k,t,r}$ and, at the plant,
 $v_{in}=V_{kint}$; every one of those conditions is a row the truck
@@ -173,12 +173,12 @@ have \emph{proved}
 \end{equation*}
 nothing outside $\bar\Omega^{g}$ prices out, the duals are feasible for
 the dual of MP, and weak duality gives
-$z_{\mathrm{RMP}}=z_{\mathrm{MP}}\le z^{\star}_{\text{3D-SCPTOP}}$
+$z_{\mathrm{RMP}}=z_{\mathrm{MP}}\le z^{\star}_{\text{3D-RTISC}}$
 (Algorithm~\ref{alg:certify}, which states what each exit of the sweep
 proves), with $z_{\mathrm{RMP}}$ and $z_{\mathrm{MP}}$ the LP values of
 the RMP and of MP, both carrying the cover cuts \eqref{eq:covercut},
 which are valid for every integer plan, and
-$z^{\star}_{\text{3D-SCPTOP}}$ the optimum. Any sweep, complete or
+$z^{\star}_{\text{3D-RTISC}}$ the optimum. Any sweep, complete or
 not, also yields the Lagrangian bound
 $z_{\mathrm{RMP}}+\sum_{g,t}|K|\min(0,\underline{c}_{gt})$ when the
 artificials are at zero, with
@@ -212,13 +212,13 @@ Let $\Omega^{g}_{\mathrm{vol}}\supseteq\Omega^{g}$ be the loads that
 fit the trailer's volume and the payload and clear the full-truckload
 floor on the binding resource, and $z_{\mathrm{vol}}$ the certified LP
 value of the master \eqref{eq:MPObjective}--\eqref{bp:MP-count} over
-them. Then $z_{\mathrm{vol}}\le z^{\star}_{\text{3D-SCPTOP}}$, and the
+them. Then $z_{\mathrm{vol}}\le z^{\star}_{\text{3D-RTISC}}$, and the
 same holds inside any region defined by bounds on the fleet vector. So
 does $z^{\star}_{\mathrm{vol}}$, the optimum of the master over
 $\Omega^{g}_{\mathrm{vol}}$, which by the argument of
-Proposition~\ref{prop:equiv} is the optimum of SCPTOP
-(Appendix~\ref{appendix:A}): any dual bound of SCPTOP is a lower bound
-on $z^{\star}_{\text{3D-SCPTOP}}$, and a 3D plan that attains
+Proposition~\ref{prop:equiv} is the optimum of the \acs{VRTISC}
+(Appendix~\ref{appendix:A}): any dual bound of the \acs{VRTISC} is a lower bound
+on $z^{\star}_{\text{3D-RTISC}}$, and a 3D plan that attains
 $z^{\star}_{\mathrm{vol}}$ is optimal.
 \end{proposition}
 \begin{proof}
@@ -237,7 +237,7 @@ sets; hence $\Omega^{g}\subseteq\Omega^{g}_{\mathrm{vol}}$. Only the
 column set depends on the load model, so the 3D master is the
 volumetric master with columns removed: its LP value is at least
 $z_{\mathrm{vol}}$, its optimum at least its LP value and at least
-$z^{\star}_{\mathrm{vol}}$. SCPTOP's truck rows,
+$z^{\star}_{\mathrm{vol}}$. The truck rows of the \acs{VRTISC},
 \eqref{eq:A-vol}--\eqref{eq:A-ftl}, admit exactly the loads of
 $\Omega^{g}_{\mathrm{vol}}$, so the proof of
 Proposition~\ref{prop:equiv} applies to it with

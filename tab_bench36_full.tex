@@ -2,7 +2,7 @@
 % repository (rows committed at 360c2ea, census at 03a0ff7, README at 844b90d);
 % checked by merge_bench36.py there (0 problems; re-run on a copy, the three
 % CSVs come back byte-identical).  Columns:
-%   BP-3D-SCPTOP: m = bench36_method.csv machine; trucks, z = trucks, plan_cost
+%   3D-RTISC-BP: m = bench36_method.csv machine; trucks, z = trucks, plan_cost
 %     (has_plan true; complaints 0 and pack_undecided 0 on every row);
 %     LB = global_lb (root_proved true on every row); src = bound_source
 %     (V "volumetric relaxation (by inclusion)", L "Lagrangian", G "geometry
@@ -35,7 +35,7 @@ $I\_8\_5\_2\_90$ is the ladder's first rung, run again here.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lcrrrcrcrrrrr}
 \toprule
- & \multicolumn{6}{c}{BP-3D-SCPTOP} & \multicolumn{6}{c}{compact volumetric model} \\
+ & \multicolumn{6}{c}{\acs{RTISCBP}} & \multicolumn{6}{c}{compact volumetric model} \\
 \cmidrule(lr){2-7}\cmidrule(lr){8-13}
 Instance & $m$ & trucks & $z$ & LB & src & gap (\%) & $m$ & stop & trucks & $z$ & bound & unplaceable \\
 \midrule

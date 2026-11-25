@@ -1,4 +1,4 @@
-\section{The SCPTOP benchmark}
+\section{The \acs{VRTISC} benchmark}
 \label{appendix:A}
 
 The volumetric benchmark extends the procurement transport model of
@@ -7,10 +7,10 @@ setting studied here: fuzzy parameters are dropped, and transport
 capacity is expressed through the volume of the individual RTIs against
 the truck volume rather than a maximum container count. To isolate the effect of the loading
 representation it is identical to the transport and inventory block of
-3D-SCPTOP in every other respect --- same two nodes, closed loop, lead
+the \acs{RTISC} in every other respect --- same two nodes, closed loop, lead
 time, coverage stock, payload cap, full-truckload floor and objective
---- and differs in one place: where 3D-SCPTOP asks whether the RTIs can
-be stacked and placed on the floor, SCPTOP asks only whether their
+--- and differs in one place: where the \acs{RTISC} asks whether the RTIs can
+be stacked and placed on the floor, the \acs{VRTISC} asks only whether their
 volumes sum to less than the trailer's. The notation is that of
 Section~\ref{sec:model}, with $\overline{V}_{knt}$ a decision variable
 here rather than the slot sum \eqref{sb:eq:agg-Vk}.

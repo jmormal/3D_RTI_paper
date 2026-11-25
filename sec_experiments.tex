@@ -71,7 +71,7 @@ dispatch, $lt=1$, one period of coverage stock.
 
 The volumetric problem of Appendix~\ref{appendix:A} is the only part of
 the problem with an independent optimum, because a compact formulation
-of it, SCPTOP, solves exactly on the smaller instances; Table~\ref{tab:volumetric}
+of it, the \acs{VRTISCCF}, solves exactly on the smaller instances; Table~\ref{tab:volumetric}
 therefore checks whether the method arrives where it should, at the
 same $3\,600$ s and $20$ GB and with ten threads, the method's column
 generation apart (Appendix~\ref{appendix:impl}). It does. On $I\_8\_5\_2\_90$
@@ -145,7 +145,7 @@ plan improves.
 % 6.1205, compact3d_I_12_12_2_90_k25.json 2.6528,
 % compact3d_I_16_15_2_90_k25.json 4.4501 (field peak_rss_gb).
 % Compact 3D vs method: (18816.13 - 18796.96)/18796.96 = 0.102%.
-A compact formulation of 3D-SCPTOP, written with a catalogue of
+A compact formulation of the \acs{RTISC}, written with a catalogue of
 $n_{\mathrm{LC}}=3$ layouts shared by the trucks of a direction --- a
 restriction of Section~\ref{sec:model} chosen a priori, so its dual
 bound bounds the restriction and not $z^{\star}$ --- returns a plan on
@@ -182,7 +182,7 @@ plan nor a bound on the problem.
 % demand_spread 0.1, K 12 in both; R2 1200x1600x600 (5 layers by height),
 % P2/P4/P6/P8 403.8-472.5 kg -> floor(1200/w) = 2; on the k25 file every
 % product's crush count is at least its height count.
-Table~\ref{tab:bench} summarises BP-3D-SCPTOP on the benchmark, run
+Table~\ref{tab:bench} summarises the \acs{RTISCBP} on the benchmark, run
 once per instance with the ladder's settings and a budget of $900$~s on
 the reference workstation, $720$~s on the laptop and $2\,700$~s on the
 server, which by the calibration of Appendix~\ref{appendix:impl} gives
@@ -320,7 +320,7 @@ unshipped, and the plan then fails the supplier's coverage stock in
 later periods; delivering more than the plan's quantities, as a cover
 does, takes from the plant folded containers it needs for its own
 coverage. A loadable plan has to choose different quantities, which is
-what BP-3D-SCPTOP does: its verified plans use $55$ and $156$ trucks.
+what the \acs{RTISCBP} does: its verified plans use $55$ and $156$ trucks.
 
 Deflating the capacity is the obvious remedy: adding the stack-count
 rows \eqref{eq:stackrows} to the compact volumetric model raises its

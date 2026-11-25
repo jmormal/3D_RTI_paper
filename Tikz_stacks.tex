@@ -21,24 +21,24 @@
   % ---------- (b) stacks, side view
   \begin{scope}[xshift=6.6cm]
   \node[ttl] at (1.75,3.55) {(b) A stack, side view};
-  % erected stack: 3 layers mixed types
+  % full stack: 3 layers mixed types
   \draw[black!50] (0,0) -- (1.3,0);
   \fill[cP!30,draw=cP!80] (0.05,0) rectangle (1.25,0.85);
   \fill[cP!30,draw=cP!80] (0.05,0.85) rectangle (1.25,1.7);
   \fill[cP!15,draw=cP!80] (0.05,1.7) rectangle (1.25,2.35);
   \node[font=\scriptsize] at (0.65,0.42) {$r_1$}; \node[font=\scriptsize] at (0.65,1.27) {$r_1$}; \node[font=\scriptsize] at (0.65,2.02) {$r_2$};
-  \node[note] at (0.65,-0.3) {erected\\(plant-bound)};
+  \node[note] at (0.65,-0.3) {full\\(plant-bound)};
   % folded stack
   \draw[black!50] (2.1,0) -- (3.4,0);
   \foreach \i in {0,...,6} \fill[cR!25,draw=cR!80] (2.15,0.33*\i) rectangle (3.35,0.33*\i+0.33);
-  \node[note] at (2.75,-0.3) {folded\\(supplier-bound)};
+  \node[note] at (2.75,-0.3) {empty, folded\\(supplier-bound)};
   % truck height
   \draw[dashed, black!50] (-0.15,2.45) -- (3.55,2.45) node[right, note]{truck\\height};
   % annotations
   \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}, black!60] (-0.25,0) -- node[left, note]{layers} (-0.25,2.35);
   \draw[-{Latex[length=1.6mm]}, cL!80, thick] (0.65,2.9) -- (0.65,2.42) node[pos=0, above, note, text=cL!80!black]{weight on the bottom\\$\le$ crush limit};
   \end{scope}
-  \node[note, text width=46mm] at (8.35,-1.45) {each layer is one RTI type ($n_{hr}$ RTIs per layer); folding lowers the layer height, so more layers fit, on the same footprint};
+  \node[note, text width=46mm] at (8.35,-1.45) {each layer is one RTI type ($n_{hr}$ RTIs per layer)};
   % ---------- (c) truck floor, top view
   \begin{scope}[xshift=11.6cm]
   \node[ttl] at (2.0,3.55) {(c) Truck floor, top view};
@@ -53,6 +53,6 @@
   \node[font=\scriptsize] at (0.7,0.8) {$h_1$}; \node[font=\scriptsize] at (0.7,1.9) {$h_1$};
   \node[font=\scriptsize] at (1.75,1.15) {$h_2$}; \node[font=\scriptsize] at (2.8,0.65) {$h_2$}; \node[font=\scriptsize] at (2.8,1.9) {$h_1$};
   \draw[-{Latex[length=1.5mm]}, black!60] (3.0,0.65) to[bend left=50] node[below, note, pos=1]{rotated} (3.55,0.25);
-  \node[note, text width=40mm, anchor=north] at (2.0,-0.35) {stacks do not overlap and stay on the floor; payload and the full-truckload floor apply to the whole truck};
+  \node[note, text width=40mm, anchor=north] at (2.0,-0.35) {stacks do not overlap and stay on the floor};
   \end{scope}
 \end{tikzpicture}

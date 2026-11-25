@@ -19,11 +19,11 @@ Manual planning can be short-sighted and lead to less efficient outcomes.
 This becomes even more significant when optimizing procurement transport tasks that aim to reduce the number of trucks and inventory levels, especially under 3D loading constraints where the precise placement of containers within trucks must also be determined.
 Furthermore, the capacity constraints used in the scientific literature on procurement transport planning are based mainly on freight volume or the total number of loaded product units\Revised{ or containers} \Revised{\autocite{Sancak2011Multi-itemPolicy,Diaz-Madronero2014AChain,Hein2016QuantitativeProblem,Lakhmi2022RTIShortTermPlanning,SOYSAL2023101504}}.
 The current research seeks to address this gap by introducing a new \ac{MILP} model.
-This model uniquely combines procurement transportation with 3D full-truck loading, inventory management, and \ac{RTI} management.
+This model uniquely combines procurement transportation with 3D \Revised{full-truckload constraints}, inventory management, and \ac{RTI} management.
 Hereafter, we refer to this model as the \ac{RTISC}, and to its volumetric relaxation, in which truck capacity is a volume limit, as the \ac{VRTISC}.
 Additionally, a \ac{BP} procedure is developed to solve both, and it is compared against the \ac{CF} solved directly by Gurobi, a commercial solver.
 
-In this paper, we present four main contributions: (i) We formulate a novel \ac{MILP} model, the \ac{RTISC}, integrating procurement transport, \ac{RTI} management and inventory decisions with stack-based full-truck loading constraints.
+In this paper, we present four main contributions: (i) We formulate a novel \ac{MILP} model, the \ac{RTISC}, integrating procurement transport, \ac{RTI} management and inventory decisions with stack-based \Revised{full-truckload} constraints.
 (ii) We use \ac{DW} decomposition to reformulate the problem over 3D loading configurations per time period and direction.
 We define a \ac{BP} schema with column generation over that mixed integer pricing problem and a relax-and-fix construction as primal heuristic, giving the \ac{RTISCBP}.
 (iii) We validate the accuracy of the \ac{BP} procedure against the \ac{CF} on both the 3D loading problem and its volumetric relaxation.

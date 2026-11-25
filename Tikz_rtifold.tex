@@ -1,4 +1,4 @@
-% A foldable large RTI (Magnum-type pallet container), erected and folded:
+% A foldable large RTI (Magnum-type pallet container), full and empty (folded):
 % folding changes the height, r_{pr} -> r_{sr}, not the footprint a_r.
 %
 % Every box is named by its eight corners, \boxcorners{name}{x}{z0}{z1}:
@@ -7,94 +7,95 @@
 % Front is y = 0, back y = \W; left x, right x + \L.  Only the front, right
 % and top faces are visible from this viewpoint.
 \begin{tikzpicture}[x={(1cm,0cm)}, y={(0.55cm,0.38cm)}, z={(0cm,1cm)},
-  line join=round, font=\small,
-  lab/.style={font=\scriptsize, align=center, text=black!75},
-  dim/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, black!60},
-  rib/.style={draw=rtiA!70, line width=0.4pt},
-  frontface/.style={draw=rtiA, fill=rtiA!45},
-  sideface/.style={draw=rtiA, fill=rtiA!30},
-  topface/.style={draw=rtiA, fill=rtiA!18},
-  hole/.style={draw=rtiA, fill=white},
-  outline/.style={densely dashed, black!45},
-  turn/.style={line width=1.1pt, black!55}]
-  \definecolor{rtiA}{RGB}{52,101,164}
-  \def\L{2.4}  % footprint length
-  \def\W{2.0}  % footprint depth
-  \def\B{0.28} % pallet base height
-  \def\H{1.75} % wall height, erected
-  \def\F{0.42} % wall height, folded (three panels)
-  \def\X{5.6}  % x of the folded container
-  \def\fork{0.7} % forklift entries: height as a fraction of \B
+	line join=round, font=\small,
+	lab/.style={font=\scriptsize, align=center, text=black!75},
+	dim/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, black!60},
+	rib/.style={draw=rtiA!70, line width=0.4pt},
+	frontface/.style={draw=rtiA, fill=rtiA!45},
+	sideface/.style={draw=rtiA, fill=rtiA!30},
+	topface/.style={draw=rtiA, fill=rtiA!18},
+	hole/.style={draw=rtiA, fill=white},
+	outline/.style={densely dashed, black!45},
+	turn/.style={line width=1.1pt, black!55}]
+	\definecolor{rtiA}{RGB}{52,101,164}
+	\def\L{2.4}  % footprint length
+	\def\W{2.0}  % footprint depth
+	\def\B{0.28} % pallet base height
+	\def\H{1.75} % wall height, full
+	\def\F{0.42} % wall height, folded (three panels)
+	\def\X{5.6}  % x of the folded container
+	\def\fork{0.7} % forklift entries: height as a fraction of \B
 
-  \newcommand{\boxcorners}[4]{%
-    \coordinate (#1-fl0) at (#2,0,{#3});    \coordinate (#1-fr0) at (#2+\L,0,{#3});
-    \coordinate (#1-br0) at (#2+\L,\W,{#3}); \coordinate (#1-bl0) at (#2,\W,{#3});
-    \coordinate (#1-fl1) at (#2,0,{#4});    \coordinate (#1-fr1) at (#2+\L,0,{#4});
-    \coordinate (#1-br1) at (#2+\L,\W,{#4}); \coordinate (#1-bl1) at (#2,\W,{#4});}
-  \newcommand{\frontface}[2]{\filldraw[#2] (#1-fl0) -- (#1-fr0) -- (#1-fr1) -- (#1-fl1) -- cycle;}
-  \newcommand{\sideface}[2]{\filldraw[#2] (#1-fr0) -- (#1-br0) -- (#1-br1) -- (#1-fr1) -- cycle;}
-  \newcommand{\topface}[2]{\filldraw[#2] (#1-fl1) -- (#1-fr1) -- (#1-br1) -- (#1-bl1) -- cycle;}
-  % pallet base #1 with two forklift entries on the front and two on the side
-  \newcommand{\pallet}[1]{%
-    \frontface{#1}{frontface, fill=rtiA!55}
-    \sideface{#1}{sideface, fill=rtiA!40}
-    \foreach \e in {0.25,1.4}
-      \filldraw[hole] ($(#1-fl0)+(\e,0,0)$) rectangle ($(#1-fl0)+(\e+0.75,0,\fork*\B)$);
-    \foreach \e in {0.22,1.12}
-      \filldraw[hole] ($(#1-fr0)+(0,\e,0)$) -- ++(0,0.66,0) -- ++(0,0,\fork*\B) -- ++(0,-0.66,0) -- cycle;}
+	\newcommand{\boxcorners}[4]{%
+		\coordinate (#1-fl0) at (#2,0,{#3});    \coordinate (#1-fr0) at (#2+\L,0,{#3});
+		\coordinate (#1-br0) at (#2+\L,\W,{#3}); \coordinate (#1-bl0) at (#2,\W,{#3});
+		\coordinate (#1-fl1) at (#2,0,{#4});    \coordinate (#1-fr1) at (#2+\L,0,{#4});
+		\coordinate (#1-br1) at (#2+\L,\W,{#4}); \coordinate (#1-bl1) at (#2,\W,{#4});}
+	\newcommand{\frontface}[2]{\filldraw[#2] (#1-fl0) -- (#1-fr0) -- (#1-fr1) -- (#1-fl1) -- cycle;}
+	\newcommand{\sideface}[2]{\filldraw[#2] (#1-fr0) -- (#1-br0) -- (#1-br1) -- (#1-fr1) -- cycle;}
+	\newcommand{\topface}[2]{\filldraw[#2] (#1-fl1) -- (#1-fr1) -- (#1-br1) -- (#1-bl1) -- cycle;}
+	% pallet base #1 with two forklift entries on the front and two on the side
+	\newcommand{\pallet}[1]{%
+		\frontface{#1}{frontface, fill=rtiA!55}
+		\sideface{#1}{sideface, fill=rtiA!40}
+		\foreach \e in {0.25,1.4}
+		\filldraw[hole] ($(#1-fl0)+(\e,0,0)$) rectangle ($(#1-fl0)+(\e+0.75,0,\fork*\B)$);
+		\foreach \e in {0.22,1.12}
+		\filldraw[hole] ($(#1-fr0)+(0,\e,0)$) -- ++(0,0.66,0) -- ++(0,0,\fork*\B) -- ++(0,-0.66,0) -- cycle;}
 
-  % ================= erected, carrying product
-  \boxcorners{eb}{0}{0}{\B}        % pallet base
-  \boxcorners{ew}{0}{\B}{\B+\H}    % walls
-  % inside of the open top: inner rim, inner back and left walls
-  \coordinate (in-fl) at (0.08,0.08,\B+\H);    \coordinate (in-fr) at (\L-0.08,0.08,\B+\H);
-  \coordinate (in-bl) at (0.08,\W-0.1,\B+\H);  \coordinate (in-br) at (\L-0.08,\W-0.1,\B+\H);
-  \coordinate (in-depth) at (0,0,-\H+0.55);    % how far down the inside is drawn
-  \coordinate (door-sw) at (0.55,0,\B+0.75);   \coordinate (door-ne) at (\L-0.55,0,\B+\H-0.18);
+	% ================= full, carrying product
+	\boxcorners{eb}{0}{0}{\B}        % pallet base
+	\boxcorners{ew}{0}{\B}{\B+\H}    % walls
+	% inside of the open top: inner rim, inner back and left walls
+	\coordinate (in-fl) at (0.08,0.08,\B+\H);    \coordinate (in-fr) at (\L-0.08,0.08,\B+\H);
+	\coordinate (in-bl) at (0.08,\W-0.1,\B+\H);  \coordinate (in-br) at (\L-0.08,\W-0.1,\B+\H);
+	\coordinate (in-depth) at (0,0,-\H+0.55);    % how far down the inside is drawn
+	\coordinate (door-sw) at (0.55,0,\B+0.75);   \coordinate (door-ne) at (\L-0.55,0,\B+\H-0.18);
 
-  \pallet{eb}
-  \topface{ew}{topface, fill=rtiA!12}
-  \filldraw[draw=rtiA!70, fill=rtiA!38] (in-bl) -- (in-br) -- ($(in-br)+(in-depth)$) -- ($(in-bl)+(in-depth)$) -- cycle;
-  \filldraw[draw=rtiA!70, fill=rtiA!28] (in-fl) -- (in-bl) -- ($(in-bl)+(in-depth)$) -- ($(in-fl)+(in-depth)$) -- cycle;
-  \draw[rtiA!70] (in-fl) -- (in-fr) -- (in-br);
-  \frontface{ew}{frontface}
-  \sideface{ew}{sideface}
-  \filldraw[draw=rtiA, fill=rtiA!35] (door-sw) rectangle (door-ne);
-  \node[lab, text=white] at ($(door-sw)!0.5!(door-ne)$) {drop door};
-  \foreach \u in {0.2,\L-0.2} \draw[rib] ($(ew-fl0)+(\u,0,0.1)$) -- ($(ew-fl1)+(\u,0,-0.1)$);
-  \foreach \u in {0.35,1.0,1.65} \draw[rib] ($(ew-fr0)+(0,\u,0.1)$) -- ($(ew-fr1)+(0,\u,-0.1)$);
-  \draw[rtiA, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
+	\pallet{eb}
+	\topface{ew}{topface, fill=rtiA!12}
+	\filldraw[draw=rtiA!70, fill=rtiA!38] (in-bl) -- (in-br) -- ($(in-br)+(in-depth)$) -- ($(in-bl)+(in-depth)$) -- cycle;
+	\filldraw[draw=rtiA!70, fill=rtiA!28] (in-fl) -- (in-bl) -- ($(in-bl)+(in-depth)$) -- ($(in-fl)+(in-depth)$) -- cycle;
+	\draw[rtiA!70] (in-fl) -- (in-fr) -- (in-br);
+	\frontface{ew}{frontface}
+	\sideface{ew}{sideface}
+	\filldraw[draw=rtiA, fill=white] (door-sw) rectangle (door-ne);
+	% product parts seen through the drop door
+	\coordinate (door-c) at ($(door-sw)!0.5!(door-ne)$);
+	\foreach \dx in {-3.3mm,3.3mm}
+	\node[inner sep=0pt] at ([xshift=\dx]door-c) {\includegraphics[height=6mm]{figures/005-car-door.png}};
+	\foreach \u in {0.2,\L-0.2} \draw[rib] ($(ew-fl0)+(\u,0,0.1)$) -- ($(ew-fl1)+(\u,0,-0.1)$);
+	\foreach \u in {0.35,1.0,1.65} \draw[rib] ($(ew-fr0)+(0,\u,0.1)$) -- ($(ew-fr1)+(0,\u,-0.1)$);
+	\draw[rtiA, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
 
-  \draw[dim] ([xshift=-3mm]eb-fl0) -- node[lab, left]{$r_{pr}$} ([xshift=-3mm]ew-fl1);
-  \coordinate (eb-c) at ($(eb-fl0)!0.5!(eb-br0)$);
-  \node[lab, anchor=north, yshift=-1mm] at (eb-c |- eb-fl0) {\textbf{erected}: full, on the plant-bound leg};
+	\draw[dim] ([xshift=-3mm]eb-fl0) -- node[lab, left]{$r_{pr}$} ([xshift=-3mm]ew-fl1);
+	\coordinate (eb-c) at ($(eb-fl0)!0.5!(eb-br0)$);
+	\node[lab, anchor=north, yshift=-1mm] at (eb-c |- eb-fl0) {Full RTI};
 
-  % ================= folded, empty
-  \boxcorners{fg}{\X}{0}{\B+\H}    % outline of the same container erected
-  \boxcorners{fb}{\X}{0}{\B}       % pallet base
-  \foreach \k in {1,2,3}           % wall panels folded flat
-    {\boxcorners{fp\k}{\X}{\B+(\k-1)*\F/3}{\B+\k*\F/3}}
+	% ================= folded, empty
+	\boxcorners{fg}{\X}{0}{\B+\H}    % outline of the same container unfolded
+	\boxcorners{fb}{\X}{0}{\B}       % pallet base
+	\foreach \k in {1,2,3}           % wall panels folded flat
+		{\boxcorners{fp\k}{\X}{\B+(\k-1)*\F/3}{\B+\k*\F/3}}
 
-  % the erected outline first, so the folded container hides its lower edges
-  \draw[outline] (fg-fl0) -- (fg-fr0) -- (fg-br0) -- (fg-bl0) -- cycle
-                 (fg-fl1) -- (fg-fr1) -- (fg-br1) -- (fg-bl1) -- cycle
-                 (fg-fl0) -- (fg-fl1)  (fg-fr0) -- (fg-fr1)
-                 (fg-br0) -- (fg-br1)  (fg-bl0) -- (fg-bl1);
-  \node[lab, anchor=south] at ($(fg-bl1)!0.5!(fg-br1)$) {erected outline};
+	% the unfolded outline first, so the folded container hides its lower edges
+	% \draw[outline] (fg-fl0) -- (fg-fr0) -- (fg-br0) -- (fg-bl0) -- cycle
+	% (fg-fl1) -- (fg-fr1) -- (fg-br1) -- (fg-bl1) -- cycle
+	% (fg-fl0) -- (fg-fl1)  (fg-fr0) -- (fg-fr1)
+	% (fg-br0) -- (fg-br1)  (fg-bl0) -- (fg-bl1);
+	\node[lab, anchor=south] at ($(fg-bl1)!0.5!(fg-br1)$) {};
 
-  \pallet{fb}
-  \foreach \k in {1,2,3} {\frontface{fp\k}{frontface} \sideface{fp\k}{sideface}}
-  \topface{fp3}{topface}
-  \node[lab] at ($(fp3-fl1)!0.5!(fp3-br1)$) {same footprint $a_r$};
-  \node[lab, anchor=west, xshift=1mm] at ($(fb-br0)!0.5!(fp3-br1)$) {walls\\folded flat};
+	\pallet{fb}
+	\foreach \k in {1,2,3} {\frontface{fp\k}{frontface} \sideface{fp\k}{sideface}}
+	\topface{fp3}{topface}
 
-  \draw[dim] ([xshift=-3mm]fb-fl0) -- node[lab, left]{$r_{sr}$} ([xshift=-3mm]fp3-fl1);
-  \coordinate (fb-c) at ($(fb-fl0)!0.5!(fb-br0)$);
-  \node[lab, anchor=north, yshift=-1mm] at (fb-c |- fb-fl0) {\textbf{folded}: empty, on the supplier-bound leg};
+	\draw[dim] ([xshift=-3mm]fb-fl0) -- node[lab, left]{$r_{sr}$} ([xshift=-3mm]fp3-fl1);
+	\coordinate (fb-c) at ($(fb-fl0)!0.5!(fb-br0)$);
+	\node[lab, anchor=north, yshift=-1mm] at (fb-c |- fb-fl0) {Empty (folded) RTI};
 
-  % ================= fold / erect
-  \coordinate (fold-from) at (3.65,0,1.45);  \coordinate (fold-to) at (5.15,0,1.45);
-  \coordinate (erect-from) at (5.15,0,0.95); \coordinate (erect-to) at (3.65,0,0.95);
-  \draw[turn, -{Latex[length=2.4mm]}] (fold-from) -- node[lab, above]{fold} (fold-to);
-  \draw[turn, -{Latex[length=2.4mm]}] (erect-from) -- node[lab, below]{erect} (erect-to);
+	% ================= fold / unfold
+	\coordinate (fold-from) at (3.65,0,1.45);  \coordinate (fold-to) at (5.15,0,1.45);
+	\coordinate (unfold-from) at (5.15,0,0.95); \coordinate (unfold-to) at (3.65,0,0.95);
+	\draw[turn, -{Latex[length=2.4mm]}] (fold-from) -- node[lab, above]{fold} (fold-to);
+	\draw[turn, -{Latex[length=2.4mm]}] (unfold-from) -- node[lab, below]{unfold} (unfold-to);
 \end{tikzpicture}

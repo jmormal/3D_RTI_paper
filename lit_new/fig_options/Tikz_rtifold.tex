@@ -1,4 +1,4 @@
-% A foldable large RTI (Magnum-type pallet container), erected and folded:
+% A foldable large RTI (Magnum-type pallet container), full and empty (folded):
 % folding changes the height, r_{pr} -> r_{sr}, not the footprint a_r.
 %
 % Every box is named by its eight corners, \boxcorners{name}{x}{z0}{z1}:
@@ -21,7 +21,7 @@
   \def\L{2.4}  % footprint length
   \def\W{2.0}  % footprint depth
   \def\B{0.28} % pallet base height
-  \def\H{1.75} % wall height, erected
+  \def\H{1.75} % wall height, full
   \def\F{0.42} % wall height, folded (three panels)
   \def\X{5.6}  % x of the folded container
   \def\fork{0.7} % forklift entries: height as a fraction of \B
@@ -43,7 +43,7 @@
     \foreach \e in {0.22,1.12}
       \filldraw[hole] ($(#1-fr0)+(0,\e,0)$) -- ++(0,0.66,0) -- ++(0,0,\fork*\B) -- ++(0,-0.66,0) -- cycle;}
 
-  % ================= erected, carrying product
+  % ================= full, carrying product
   \boxcorners{eb}{0}{0}{\B}        % pallet base
   \boxcorners{ew}{0}{\B}{\B+\H}    % walls
   % inside of the open top: inner rim, inner back and left walls
@@ -59,42 +59,44 @@
   \draw[rtiA!70] (in-fl) -- (in-fr) -- (in-br);
   \frontface{ew}{frontface}
   \sideface{ew}{sideface}
-  \filldraw[draw=rtiA, fill=rtiA!35] (door-sw) rectangle (door-ne);
-  \node[lab, text=white] at ($(door-sw)!0.5!(door-ne)$) {drop door};
+  \filldraw[draw=rtiA, fill=white] (door-sw) rectangle (door-ne);
+  % product parts seen through the drop door
+  \coordinate (door-c) at ($(door-sw)!0.5!(door-ne)$);
+  \foreach \dx in {-3.3mm,3.3mm}
+    \node[inner sep=0pt] at ([xshift=\dx]door-c) {\includegraphics[height=6mm]{figures/005-car-door.png}};
   \foreach \u in {0.2,\L-0.2} \draw[rib] ($(ew-fl0)+(\u,0,0.1)$) -- ($(ew-fl1)+(\u,0,-0.1)$);
   \foreach \u in {0.35,1.0,1.65} \draw[rib] ($(ew-fr0)+(0,\u,0.1)$) -- ($(ew-fr1)+(0,\u,-0.1)$);
   \draw[rtiA, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
 
   \draw[dim] ([xshift=-3mm]eb-fl0) -- node[lab, left]{$r_{pr}$} ([xshift=-3mm]ew-fl1);
   \coordinate (eb-c) at ($(eb-fl0)!0.5!(eb-br0)$);
-  \node[lab, anchor=north, yshift=-1mm] at (eb-c |- eb-fl0) {\textbf{erected}: full, on the plant-bound leg};
+  \node[lab, anchor=north, yshift=-1mm] at (eb-c |- eb-fl0) {Full RTI};
 
   % ================= folded, empty
-  \boxcorners{fg}{\X}{0}{\B+\H}    % outline of the same container erected
+  \boxcorners{fg}{\X}{0}{\B+\H}    % outline of the same container unfolded
   \boxcorners{fb}{\X}{0}{\B}       % pallet base
   \foreach \k in {1,2,3}           % wall panels folded flat
     {\boxcorners{fp\k}{\X}{\B+(\k-1)*\F/3}{\B+\k*\F/3}}
 
-  % the erected outline first, so the folded container hides its lower edges
+  % the unfolded outline first, so the folded container hides its lower edges
   \draw[outline] (fg-fl0) -- (fg-fr0) -- (fg-br0) -- (fg-bl0) -- cycle
                  (fg-fl1) -- (fg-fr1) -- (fg-br1) -- (fg-bl1) -- cycle
                  (fg-fl0) -- (fg-fl1)  (fg-fr0) -- (fg-fr1)
                  (fg-br0) -- (fg-br1)  (fg-bl0) -- (fg-bl1);
-  \node[lab, anchor=south] at ($(fg-bl1)!0.5!(fg-br1)$) {erected outline};
+  \node[lab, anchor=south] at ($(fg-bl1)!0.5!(fg-br1)$) {};
 
   \pallet{fb}
   \foreach \k in {1,2,3} {\frontface{fp\k}{frontface} \sideface{fp\k}{sideface}}
   \topface{fp3}{topface}
   \node[lab] at ($(fp3-fl1)!0.5!(fp3-br1)$) {same footprint $a_r$};
-  \node[lab, anchor=west, xshift=1mm] at ($(fb-br0)!0.5!(fp3-br1)$) {walls\\folded flat};
 
   \draw[dim] ([xshift=-3mm]fb-fl0) -- node[lab, left]{$r_{sr}$} ([xshift=-3mm]fp3-fl1);
   \coordinate (fb-c) at ($(fb-fl0)!0.5!(fb-br0)$);
-  \node[lab, anchor=north, yshift=-1mm] at (fb-c |- fb-fl0) {\textbf{folded}: empty, on the supplier-bound leg};
+  \node[lab, anchor=north, yshift=-1mm] at (fb-c |- fb-fl0) {Empty (folded) RTI};
 
-  % ================= fold / erect
+  % ================= fold / unfold
   \coordinate (fold-from) at (3.65,0,1.45);  \coordinate (fold-to) at (5.15,0,1.45);
-  \coordinate (erect-from) at (5.15,0,0.95); \coordinate (erect-to) at (3.65,0,0.95);
+  \coordinate (unfold-from) at (5.15,0,0.95); \coordinate (unfold-to) at (3.65,0,0.95);
   \draw[turn, -{Latex[length=2.4mm]}] (fold-from) -- node[lab, above]{fold} (fold-to);
-  \draw[turn, -{Latex[length=2.4mm]}] (erect-from) -- node[lab, below]{erect} (erect-to);
+  \draw[turn, -{Latex[length=2.4mm]}] (unfold-from) -- node[lab, below]{unfold} (unfold-to);
 \end{tikzpicture}

@@ -6,21 +6,20 @@
                rounded corners=2pt, inner sep=2pt},
   me/.style={draw=black!85, line width=0.9pt, fill=white, rounded corners=3pt, align=center,
              font=\scriptsize\bfseries, inner sep=3pt}]
-  \definecolor{cP}{RGB}{52,101,164}\definecolor{cL}{RGB}{206,92,0}\definecolor{cR}{RGB}{78,154,6}
   \def\rr{3.25}
   \coordinate (P) at (0,1.5); \coordinate (L) at (-1.85,-1.45); \coordinate (R) at (1.85,-1.45);
   \begin{scope}[blend group=multiply]
-    \fill[cP!13] (P) circle (\rr);
-    \fill[cL!13] (L) circle (\rr);
-    \fill[cR!13] (R) circle (\rr);
+    \fill[black!9] (P) circle (\rr);
+    \fill[black!9] (L) circle (\rr);
+    \fill[black!9] (R) circle (\rr);
   \end{scope}
-  \draw[cP!75, line width=0.9pt] (P) circle (\rr);
-  \draw[cL!75, line width=0.9pt] (L) circle (\rr);
-  \draw[cR!75, line width=0.9pt] (R) circle (\rr);
+  \draw[black!70, line width=0.8pt] (P) circle (\rr);
+  \draw[black!70, line width=0.8pt] (L) circle (\rr);
+  \draw[black!70, line width=0.8pt] (R) circle (\rr);
   % titles
-  \node[ttl, text=cP!85!black, anchor=south] at (0,4.8) {Multi-period procurement transport and inventory};
-  \node[ttl, text=cL!85!black, anchor=north] at (-2.9,-4.75) {Truck and container loading (2D, 3D)};
-  \node[ttl, text=cR!85!black, anchor=north] at (2.9,-4.75) {Closed-loop RTI management};
+  \node[ttl, anchor=south] at (0,4.8) {Multi-period procurement transport and inventory};
+  \node[ttl, anchor=north] at (-2.9,-4.75) {Truck and container loading (2D, 3D)};
+  \node[ttl, anchor=north] at (2.9,-4.75) {Closed-loop RTI management};
   % one stream only
   \node[refs] at (0,3.3) {Sch\"oneberg et al.\ 2010; Sancak and Salman 2011\\D\'iaz-Madro\~nero et al.\ 2014, 2017; Hein et al.\ 2016\\Meyer and Amberg 2018; Chitsaz et al.\ 2019\\Baller et al.\ 2022; Hashemi-Amiri et al.\ 2023};
   \node[refs] at (-3.3,-2.2) {Chen et al.\ 1995\\Junqueira et al.\ 2012a, 2012b\\Paquay et al.\ 2016\\Mahvash et al.\ 2018\\Silva et al.\ 2019\\Kurpel et al.\ 2020\\Alonso et al.\ 2020\\Gim\'enez-Palacios et al.\ 2026\\[2pt]{\itshape routing:} Junqueira et al.\ 2013\\Wei et al.\ 2015\\Dom\'inguez et al.\ 2016\\[2pt]{\itshape learning:} Zhao et al.\ 2022\\Que et al.\ 2023};

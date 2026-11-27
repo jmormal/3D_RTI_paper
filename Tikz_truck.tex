@@ -3,8 +3,6 @@
 % whose colour argument must be a plain name (it is used as <name>!50).
 % No \resizebox: the panels are drawn at their final size so that \tiny stays
 % legible.
-\definecolor{stkA}{gray}{0.52}
-\definecolor{stkB}{gray}{0.80}
 \begin{figure}[htb]
 \centering
 \begin{subfigure}[b]{0.66\textwidth}
@@ -60,8 +58,8 @@
 \begin{tikzpicture}[tdplot_main_coords, scale=0.70, >=Latex,
   tny/.style={font=\tiny, align=left, inner sep=1pt}]
   % four homogeneous layers in one slot, two shades: the per-slot assignment
-  \drawblock{0}{0}{0}{1.2}{1.6}{0.62}{stkA}{0}{0}{1}
-  \drawblock{0}{0}{1.24}{1.2}{1.6}{0.62}{stkB}{0}{0}{1}
+  \drawblock{0}{0}{0}{1.2}{1.6}{0.62}{gray}{0}{0}{1}
+  \drawblock{0}{0}{1.24}{1.2}{1.6}{0.62}{lightgray}{0}{0}{1}
   % height budget
   \draw[|<->|, black!70, line width=0.3pt] (1.55,0,0) -- (1.55,0,2.48);
   \node[tny, anchor=west] at (2.90,0,1.55)

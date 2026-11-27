@@ -10,14 +10,13 @@
 	line join=round, font=\small,
 	lab/.style={font=\scriptsize, align=center, text=black!75},
 	dim/.style={{Latex[length=1.6mm]}-{Latex[length=1.6mm]}, black!60},
-	rib/.style={draw=rtiA!70, line width=0.4pt},
-	frontface/.style={draw=rtiA, fill=rtiA!45},
-	sideface/.style={draw=rtiA, fill=rtiA!30},
-	topface/.style={draw=rtiA, fill=rtiA!18},
-	hole/.style={draw=rtiA, fill=white},
+	rib/.style={draw=blue!42, line width=0.4pt},
+	frontface/.style={draw=blue!60, fill=blue!27},
+	sideface/.style={draw=blue!60, fill=blue!18},
+	topface/.style={draw=blue!60, fill=blue!11},
+	hole/.style={draw=blue!60, fill=white},
 	outline/.style={densely dashed, black!45},
 	turn/.style={line width=1.1pt, black!55}]
-	\definecolor{rtiA}{RGB}{52,101,164}
 	\def\L{2.4}  % footprint length
 	\def\W{2.0}  % footprint depth
 	\def\B{0.28} % pallet base height
@@ -36,8 +35,8 @@
 	\newcommand{\topface}[2]{\filldraw[#2] (#1-fl1) -- (#1-fr1) -- (#1-br1) -- (#1-bl1) -- cycle;}
 	% pallet base #1 with two forklift entries on the front and two on the side
 	\newcommand{\pallet}[1]{%
-		\frontface{#1}{frontface, fill=rtiA!55}
-		\sideface{#1}{sideface, fill=rtiA!40}
+		\frontface{#1}{frontface, fill=blue!33}
+		\sideface{#1}{sideface, fill=blue!24}
 		\foreach \e in {0.25,1.4}
 		\filldraw[hole] ($(#1-fl0)+(\e,0,0)$) rectangle ($(#1-fl0)+(\e+0.75,0,\fork*\B)$);
 		\foreach \e in {0.22,1.12}
@@ -53,20 +52,20 @@
 	\coordinate (door-sw) at (0.55,0,\B+0.75);   \coordinate (door-ne) at (\L-0.55,0,\B+\H-0.18);
 
 	\pallet{eb}
-	\topface{ew}{topface, fill=rtiA!12}
-	\filldraw[draw=rtiA!70, fill=rtiA!38] (in-bl) -- (in-br) -- ($(in-br)+(in-depth)$) -- ($(in-bl)+(in-depth)$) -- cycle;
-	\filldraw[draw=rtiA!70, fill=rtiA!28] (in-fl) -- (in-bl) -- ($(in-bl)+(in-depth)$) -- ($(in-fl)+(in-depth)$) -- cycle;
-	\draw[rtiA!70] (in-fl) -- (in-fr) -- (in-br);
+	\topface{ew}{topface, fill=blue!7}
+	\filldraw[draw=blue!42, fill=blue!23] (in-bl) -- (in-br) -- ($(in-br)+(in-depth)$) -- ($(in-bl)+(in-depth)$) -- cycle;
+	\filldraw[draw=blue!42, fill=blue!17] (in-fl) -- (in-bl) -- ($(in-bl)+(in-depth)$) -- ($(in-fl)+(in-depth)$) -- cycle;
+	\draw[blue!42] (in-fl) -- (in-fr) -- (in-br);
 	\frontface{ew}{frontface}
 	\sideface{ew}{sideface}
-	\filldraw[draw=rtiA, fill=white] (door-sw) rectangle (door-ne);
+	\filldraw[draw=blue!60, fill=white] (door-sw) rectangle (door-ne);
 	% product parts seen through the drop door
 	\coordinate (door-c) at ($(door-sw)!0.5!(door-ne)$);
 	\foreach \dx in {-3.3mm,3.3mm}
 	\node[inner sep=0pt] at ([xshift=\dx]door-c) {\includegraphics[height=6mm]{figures/005-car-door.png}};
 	\foreach \u in {0.2,\L-0.2} \draw[rib] ($(ew-fl0)+(\u,0,0.1)$) -- ($(ew-fl1)+(\u,0,-0.1)$);
 	\foreach \u in {0.35,1.0,1.65} \draw[rib] ($(ew-fr0)+(0,\u,0.1)$) -- ($(ew-fr1)+(0,\u,-0.1)$);
-	\draw[rtiA, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
+	\draw[blue!60, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
 
 	\draw[dim] ([xshift=-3mm]eb-fl0) -- node[lab, left]{$r_{pr}$} ([xshift=-3mm]ew-fl1);
 	\coordinate (eb-c) at ($(eb-fl0)!0.5!(eb-br0)$);

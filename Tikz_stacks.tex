@@ -1,12 +1,11 @@
 % Products, RTI types, stacks and the truck floor (Section~\ref{sec:problem}).
 \begin{tikzpicture}[font=\small,
   pn/.style={draw=black!60, rounded corners=2pt, fill=black!4, font=\footnotesize, minimum width=15mm, minimum height=6mm},
-  rt/.style={draw=cP!80, rounded corners=2pt, fill=cP!12, font=\footnotesize, minimum width=15mm, minimum height=6mm},
-  st/.style={draw=cL!80, rounded corners=2pt, fill=cL!10, font=\footnotesize, minimum width=17mm, minimum height=6mm},
+  rt/.style={draw=blue!48, rounded corners=2pt, fill=blue!7, font=\footnotesize, minimum width=15mm, minimum height=6mm},
+  st/.style={draw=orange!80, rounded corners=2pt, fill=orange!10, font=\footnotesize, minimum width=17mm, minimum height=6mm},
   map/.style={-{Latex[length=1.8mm]}, black!60},
   note/.style={font=\scriptsize, align=center, text=black!70, execute at begin node={\hyphenpenalty10000\relax}},
   ttl/.style={font=\footnotesize\bfseries, anchor=south}]
-  \definecolor{cP}{RGB}{52,101,164}\definecolor{cR}{RGB}{78,154,6}\definecolor{cL}{RGB}{206,92,0}
   % ---------- (a) assignment
   \node[ttl] at (1.9,3.55) {(a) Products, RTI types and stack types};
   \foreach \n/\y in {1/2.8,2/2.0,3/1.2,4/0.4} \node[pn] (n\n) at (0,\y) {product $n_{\n}$};
@@ -23,20 +22,20 @@
   \node[ttl] at (1.75,3.55) {(b) A stack, side view};
   % full stack: 3 layers mixed types
   \draw[black!50] (0,0) -- (1.3,0);
-  \fill[cP!30,draw=cP!80] (0.05,0) rectangle (1.25,0.85);
-  \fill[cP!30,draw=cP!80] (0.05,0.85) rectangle (1.25,1.7);
-  \fill[cP!15,draw=cP!80] (0.05,1.7) rectangle (1.25,2.35);
+  \fill[blue!18,draw=blue!48] (0.05,0) rectangle (1.25,0.85);
+  \fill[blue!18,draw=blue!48] (0.05,0.85) rectangle (1.25,1.7);
+  \fill[blue!9,draw=blue!48] (0.05,1.7) rectangle (1.25,2.35);
   \node[font=\scriptsize] at (0.65,0.42) {$r_1$}; \node[font=\scriptsize] at (0.65,1.27) {$r_1$}; \node[font=\scriptsize] at (0.65,2.02) {$r_2$};
   \node[note] at (0.65,-0.3) {full\\(plant-bound)};
   % folded stack
   \draw[black!50] (2.1,0) -- (3.4,0);
-  \foreach \i in {0,...,6} \fill[cR!25,draw=cR!80] (2.15,0.33*\i) rectangle (3.35,0.33*\i+0.33);
+  \foreach \i in {0,...,6} \fill[green!60!black!25,draw=green!60!black!80] (2.15,0.33*\i) rectangle (3.35,0.33*\i+0.33);
   \node[note] at (2.75,-0.3) {empty, folded\\(supplier-bound)};
   % truck height
   \draw[dashed, black!50] (-0.15,2.45) -- (3.55,2.45) node[right, note]{truck\\height};
   % annotations
   \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}, black!60] (-0.25,0) -- node[left, note]{layers} (-0.25,2.35);
-  \draw[-{Latex[length=1.6mm]}, cL!80, thick] (0.65,2.9) -- (0.65,2.42) node[pos=0, above, note, text=cL!80!black]{weight on the bottom\\$\le$ crush limit};
+  \draw[-{Latex[length=1.6mm]}, orange!80, thick] (0.65,2.9) -- (0.65,2.42) node[pos=0, above, note, text=orange!80!black]{weight on the bottom\\$\le$ crush limit};
   \end{scope}
   \node[note, text width=46mm] at (8.35,-1.45) {each layer is one RTI type ($n_{hr}$ RTIs per layer)};
   % ---------- (c) truck floor, top view
@@ -45,11 +44,11 @@
   \draw[thick, black!70] (0,0.2) rectangle (4.0,2.8);
   \node[note, rotate=90] at (-0.25,1.5) {width};
   \node[note] at (2.0,3.05) {length};
-  \fill[cL!18,draw=cL!80] (0.1,0.3) rectangle (1.3,1.3);
-  \fill[cL!18,draw=cL!80] (0.1,1.4) rectangle (1.3,2.4);
-  \fill[cL!18,draw=cL!80] (1.4,0.3) rectangle (2.1,2.0);
-  \fill[cL!18,draw=cL!80] (2.2,0.3) rectangle (3.4,1.0);
-  \fill[cL!18,draw=cL!80] (2.2,1.1) rectangle (3.4,2.7);
+  \fill[orange!18,draw=orange!80] (0.1,0.3) rectangle (1.3,1.3);
+  \fill[orange!18,draw=orange!80] (0.1,1.4) rectangle (1.3,2.4);
+  \fill[orange!18,draw=orange!80] (1.4,0.3) rectangle (2.1,2.0);
+  \fill[orange!18,draw=orange!80] (2.2,0.3) rectangle (3.4,1.0);
+  \fill[orange!18,draw=orange!80] (2.2,1.1) rectangle (3.4,2.7);
   \node[font=\scriptsize] at (0.7,0.8) {$h_1$}; \node[font=\scriptsize] at (0.7,1.9) {$h_1$};
   \node[font=\scriptsize] at (1.75,1.15) {$h_2$}; \node[font=\scriptsize] at (2.8,0.65) {$h_2$}; \node[font=\scriptsize] at (2.8,1.9) {$h_1$};
   \draw[-{Latex[length=1.5mm]}, black!60] (3.0,0.65) to[bend left=50] node[below, note, pos=1]{rotated} (3.55,0.25);

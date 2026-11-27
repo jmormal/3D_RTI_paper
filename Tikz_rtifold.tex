@@ -58,11 +58,9 @@
 	\draw[blue!42] (in-fl) -- (in-fr) -- (in-br);
 	\frontface{ew}{frontface}
 	\sideface{ew}{sideface}
-	\filldraw[draw=blue!60, fill=white] (door-sw) rectangle (door-ne);
 	% product parts seen through the drop door
 	\coordinate (door-c) at ($(door-sw)!0.5!(door-ne)$);
 	\foreach \dx in {-3.3mm,3.3mm}
-	\node[inner sep=0pt] at ([xshift=\dx]door-c) {\includegraphics[height=6mm]{figures/005-car-door.png}};
 	\foreach \u in {0.2,\L-0.2} \draw[rib] ($(ew-fl0)+(\u,0,0.1)$) -- ($(ew-fl1)+(\u,0,-0.1)$);
 	\foreach \u in {0.35,1.0,1.65} \draw[rib] ($(ew-fr0)+(0,\u,0.1)$) -- ($(ew-fr1)+(0,\u,-0.1)$);
 	\draw[blue!60, thick] (ew-fl1) -- (ew-fr1) -- (ew-br1);
